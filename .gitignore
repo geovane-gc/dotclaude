@@ -1,0 +1,32 @@
+# Allowlist strategy: ignore everything, then re-include only vetted, non-sensitive files.
+# This repo is a curated subset of ~/.claude — it is NOT a full backup.
+# Never `git add -f` anything below without checking it for secrets / employer-confidential data.
+
+*
+
+!.gitignore
+!README.md
+
+!settings.json
+
+!statusline.sh
+!CLAUDE.md
+!RTK.md
+
+!agents/
+!agents/code-simplifier.md
+
+!skills/
+!skills/**
+
+# --- deliberately excluded (sensitive / machine-local / noise) ---
+# settings.local.json          per-machine permission overrides
+# .credentials.json            OAuth tokens
+# history.jsonl                full prompt history across all projects
+# projects/ sessions/ session-env/ shell-snapshots/   transcripts + captured shell env
+# agent-memory/                production infra notes
+# plans/                       project work plans
+# agents/<work>-*.md             work-specific agents (account IDs, infra inventory)
+# scripts/                     internal automation (ticket refs, coworker handles)
+# backups/ file-history/ logs/ telemetry/ cache/ paste-cache/ downloads/ daemon/ ide/ jobs/ tasks/ feedback/ chrome/
+# *-cache.json daemon-auth-* .last-*
