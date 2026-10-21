@@ -22,13 +22,9 @@
       }
     ]
   },
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh",
-    "padding": 0
-  },
   "enabledPlugins": {
-    "stripe@claude-plugins-official": true
+    "stripe@claude-plugins-official": true,
+    "statusline@geovane": true
   },
   "effortLevel": "high",
   "tui": "fullscreen",
@@ -48,5 +44,13 @@
     "soft_deny": [
       "$defaults"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "geovane": {
+      "source": {
+        "source": "github",
+        "repo": "geovane-gc/claude-config"
+      }
+    }
   }
 }

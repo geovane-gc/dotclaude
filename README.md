@@ -11,8 +11,8 @@ deliberately excluded.
 
 | Path | What it is |
 | --- | --- |
-| `settings.json` | Global Claude Code settings (sanitized — machine/org-specific `autoMode` context removed) |
-| `statusline.sh` | Custom status line: branch · model · context bar · 5h/7d usage + reset ETA |
+| `settings.json` | Global Claude Code settings (sanitized — machine/org-specific `autoMode` context removed). Enables the `statusline@geovane` plugin from this repo's marketplace |
+| `statusline.sh` | Legacy `statusLine` script (branch · model · context bar · 5h/7d usage), superseded by the `statusline@geovane` plugin |
 | `CLAUDE.md` / `RTK.md` | Global instruction files |
 | `agents/code-simplifier.md` | Custom subagent: post-hoc code simplification pass |
 | `skills/smart-commit/` | Group changes into conventional commits, push, optionally open a PR |
