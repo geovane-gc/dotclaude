@@ -17,6 +17,7 @@ deliberately excluded.
 | `agents/code-simplifier.md` | Custom subagent: post-hoc code simplification pass |
 | `skills/smart-commit/` | Group changes into conventional commits, push, optionally open a PR |
 | `skills/linear-notion-sync/` | One-way sync of Linear issues into a Notion database |
+| `plugins/statusline/` | Status line mod (plugin): git state, PR, model/effort, context + usage-limit bars, running turn, agents. |
 
 ## Install
 
@@ -31,6 +32,15 @@ ln -sf ~/.claude-config/statusline.sh   ~/.claude/statusline.sh
 cp -R  ~/.claude-config/agents/*        ~/.claude/agents/
 cp -R  ~/.claude-config/skills/*        ~/.claude/skills/
 chmod +x ~/.claude/statusline.sh
+```
+
+### Status line plugin
+
+The repo is also a plugin marketplace (`geovane`). In any profile:
+
+```sh
+claude plugin marketplace add geovane-gc/claude-config
+claude plugin install statusline@geovane --scope user
 ```
 
 `statusline.sh` needs [`jq`](https://jqlang.org/). The 5h/7d usage segment only renders

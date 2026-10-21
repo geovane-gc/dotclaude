@@ -1,0 +1,11 @@
+{
+  "name": "geovane",
+  "owner": { "name": "Geovane Cazal" },
+  "plugins": [
+    {
+      "name": "statusline",
+      "source": "./plugins/statusline",
+      "description": "Mod: a status line under the prompt with git state, model and effort, context and usage-limit bars, the running turn and active agents."
+    }
+  ]
+}
