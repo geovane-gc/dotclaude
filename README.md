@@ -17,7 +17,7 @@ deliberately excluded.
 | `agents/code-simplifier.md` | Custom subagent: post-hoc code simplification pass |
 | `skills/smart-commit/` | Group changes into conventional commits, push, optionally open a PR |
 | `skills/linear-notion-sync/` | One-way sync of Linear issues into a Notion database |
-| `plugins/statusline/` | Status line mod (plugin): git state, PR, model/effort, context + usage-limit bars, running turn, agents. |
+| `plugins/statusline/` | Status line mod (plugin): git state, PR, signed-in account, model/effort, context + usage-limit bars, running turn, agents. |
 
 ## Install
 
