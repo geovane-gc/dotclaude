@@ -18,9 +18,9 @@ USER_GROUP_NAME=$(ask "A Slack user group you belong to whose mentions should co
 USER_GROUP_ID=$(ask "Its ID (or empty)"); WATCHED_CHANNEL_ID=$(ask "Channel where CI announces new PRs (or empty)")
 CI_BOT_ID=$(ask "That CI bot's user ID (or empty)")
 CLAUDE_APP_USER_ID=$(ask "The Claude app's Slack user ID (read any message sent with Claude: *Sent using* <@THIS_ID|Claude>)")
-dest="$HOME/$HOME_DIR_NAME"; mkdir -p "$dest/pepper/logs" "$dest/pepper/state"
+dest="$HOME/$HOME_DIR_NAME"; mkdir -p "$dest/hermes/logs" "$dest/hermes/state"
 rsync -a --ignore-existing --exclude install.sh "$src"/ "$dest"/
-[ -f "$dest/pepper/config.json" ] || cp "$dest/config.example.json" "$dest/pepper/config.json"
+[ -f "$dest/hermes/config.json" ] || cp "$dest/config.example.json" "$dest/hermes/config.json"
 export HOME_DIR_NAME AGENT_NAME AGENT_EMOJI OWNER_NAME OWNER_FIRST_NAME OWNER_LAST_NAME OWNER_EMAIL ORGANIZATION_NAME \
   SLACK_WORKSPACE_HOST GITHUB_ORG OWNER_GITHUB OWNER_SLACK_ID CONTROL_CHANNEL_NAME CONTROL_CHANNEL_ID USER_GROUP_NAME \
   USER_GROUP_ID WATCHED_CHANNEL_ID CI_BOT_ID CLAUDE_APP_USER_ID
@@ -46,7 +46,7 @@ for base, _, files in os.walk(root):
         if new != text:
             open(path, "w", encoding="utf-8").write(new)
 PY
-CLAUDE_BIN=$(command -v claude || true) GH_BIN=$(command -v gh || true) python3 - "$dest/pepper/config.json" <<'PY'
+CLAUDE_BIN=$(command -v claude || true) GH_BIN=$(command -v gh || true) python3 - "$dest/hermes/config.json" <<'PY'
 import json, os, sys
 path = sys.argv[1]
 config = json.load(open(path))
@@ -63,17 +63,17 @@ PY
 grep -qs "AGENT_HOME=" "$HOME/.zshenv" || printf '\nexport AGENT_HOME="%s"\n' "$dest" >> "$HOME/.zshenv"
 echo "AGENT_HOME=$dest is in ~/.zshenv; the plugin's skills find the agent folder through it."
 agent=$(printf '%s' "$AGENT_NAME" | tr '[:upper:]' '[:lower:]')
-sed -e "s#__HOME__#$dest#g" -e "s#__AGENT__#$agent#g" "$dest/pepper/launchd/watch.plist.template" > "$dest/pepper/launchd/watch.plist"
-chmod +x "$dest"/bin/* "$dest"/pepper/guard/*.py 2>/dev/null || true
+sed -e "s#__HOME__#$dest#g" -e "s#__AGENT__#$agent#g" "$dest/hermes/launchd/watch.plist.template" > "$dest/hermes/launchd/watch.plist"
+chmod +x "$dest"/bin/* "$dest"/hermes/guard/*.py 2>/dev/null || true
 # plugin/ is the geovane plugin, read from the agent's own clone of the harness repo (kept fresh by bin/repos sync):
 # the build and review runs read the engage playbooks and agent-evolve there. Never edited from here.
-harness=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("harness_repo",""))' "$dest/pepper/config.json")
+harness=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("harness_repo",""))' "$dest/hermes/config.json")
 if [ -n "$harness" ]; then
   "$dest/bin/repos" ensure "$harness" >/dev/null \
     || echo "Could not clone $harness (GitHub login?): run $dest/bin/repos ensure $harness later." >&2
   [ -L "$dest/plugin" ] || [ -e "$dest/plugin" ] || ln -s "repos/${harness##*/}" "$dest/plugin"
 fi
-for ignored in plugin repos/ worktrees/ pepper/logs/ pepper/state/ __pycache__/; do
+for ignored in plugin repos/ worktrees/ hermes/logs/ hermes/state/ __pycache__/; do
   grep -qsxF "$ignored" "$dest/.gitignore" || printf '%s\n' "$ignored" >> "$dest/.gitignore"
 done
 cd "$dest" && { [ -d .git ] || git init -q; }

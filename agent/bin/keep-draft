@@ -3,7 +3,7 @@ import json
 import os
 import sys
 
-FILE = os.path.expanduser("~/{{HOME_DIR_NAME}}/pepper/keep_draft.json")
+FILE = os.path.expanduser("~/{{HOME_DIR_NAME}}/hermes/keep_draft.json")
 USAGE = "usage: keep-draft <add|remove|list> [org/repo#number]   PRs the minder must never take out of draft ({{OWNER_FIRST_NAME}}'s word)"
 
 

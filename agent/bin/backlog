@@ -5,9 +5,9 @@ import re
 import sys
 from datetime import date
 
-FILE = os.path.expanduser("~/{{HOME_DIR_NAME}}/pepper/backlog.md")
-JOURNAL = os.path.expanduser("~/{{HOME_DIR_NAME}}/pepper/state/backlog.journal.md")
-NEXT_ID = os.path.expanduser("~/{{HOME_DIR_NAME}}/pepper/state/backlog.next_id")
+FILE = os.path.expanduser("~/{{HOME_DIR_NAME}}/hermes/backlog.md")
+JOURNAL = os.path.expanduser("~/{{HOME_DIR_NAME}}/hermes/state/backlog.journal.md")
+NEXT_ID = os.path.expanduser("~/{{HOME_DIR_NAME}}/hermes/state/backlog.next_id")
 THIRD_PARTY_RUNS = {"prfix", "bot", "review", "prthreads", "attachment", "calls"}
 KINDS = ("routine", "connector", "develop", "debug", "tracking", "improve", "other")
 USAGE = f"""usage: backlog <command>
@@ -67,8 +67,8 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(USAGE)
     items, command = read(), sys.argv[1]
-    if command != "list" and (os.environ.get("PEPPER_RUN_KIND") in THIRD_PARTY_RUNS or os.environ.get("PEPPER_FIX_RUN") == "1"):
-        sys.exit(f"backlog: a {os.environ.get('PEPPER_RUN_KIND', 'fix')} run started by someone else's text never writes the backlog; "
+    if command != "list" and (os.environ.get("HERMES_RUN_KIND") in THIRD_PARTY_RUNS or os.environ.get("HERMES_FIX_RUN") == "1"):
+        sys.exit(f"backlog: a {os.environ.get('HERMES_RUN_KIND', 'fix')} run started by someone else's text never writes the backlog; "
                  "say what you found in your answer and {{OWNER_FIRST_NAME}} decides")
     if command == "add" and len(sys.argv) >= 5 and sys.argv[2] in KINDS:
         new = {"state": " ", "id": next_id(items), "kind": sys.argv[2],
@@ -118,6 +118,6 @@ def main():
 
 
 if __name__ == "__main__":
-    with open(os.path.expanduser("~/{{HOME_DIR_NAME}}/pepper/state/backlog.lock"), "w") as lock:
+    with open(os.path.expanduser("~/{{HOME_DIR_NAME}}/hermes/state/backlog.lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         main()

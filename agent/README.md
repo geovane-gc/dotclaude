@@ -3,9 +3,9 @@
 O Hermes trabalha no Slack em seu nome. Ele lê o que chega a você (DMs, menções, threads em que você está, PRs
 anunciados pelo CI), responde o que confirmou na fonte, pergunta a você o que só você decide, cuida dos seus PRs no
 GitHub e revisa os PRs em que pedem a sua review. Tudo o que muda de uma pessoa para outra (workspace do Slack,
-organizações do GitHub, canais, nomes de serviço no Datadog) vem do `pepper/config.json`, nunca do código.
+organizações do GitHub, canais, nomes de serviço no Datadog) vem do `hermes/config.json`, nunca do código.
 
-O nome e o emoji são escolhidos na instalação: o padrão é Hermes 🪽. O código mora em `pepper/`.
+O nome e o emoji são escolhidos na instalação: o padrão é Hermes 🪽. O código mora em `hermes/`.
 
 ## Onde você fala com ele
 
@@ -23,7 +23,7 @@ em acesso, prod ou dinheiro, ou chega a um cliente ou parceiro vira pergunta no 
 ele sugere. Nos seus PRs, ele tira do draft quando o CI fica verde, corrige CI vermelho em PR aberto pelo Claude e
 responde comentário de revisor; quando pedem review a você, ele revisa e comenta no GitHub. O merge começa desligado
 (`pr_minder_merge`). Para o modo só rascunhos, em que nada sai sozinho e toda resposta espera o seu ✅, mude para `true`
-em `pepper/config.json` e faça commit na pasta do agente (o monitor de integridade restaura o que não está commitado).
+em `hermes/config.json` e faça commit na pasta do agente (o monitor de integridade restaura o que não está commitado).
 
 Se você definir `panel_canvas_id`, um canvas do Slack mostra o que espera você (perguntas, rascunhos, PRs que precisam
 de você, itens do backlog que pedem uma sessão), o que está em andamento, a saúde do agente e o custo do dia.
@@ -41,7 +41,7 @@ de você, itens do backlog que pedem uma sessão), o que está em andamento, a s
 | Linear | Com `linear` ligado: nas respostas a pessoas e nos builds ele lê cards (estado, responsável, comentários) como fonte; só uma ordem sua no canal de controle cria um card, atualiza um ou comenta. Card novo vai para o time que você disser, senão para `linear_team`. Nada é apagado: o guard do Linear recusa. |
 | Revisão do dia (19h) e Datadog (8h) | O resumo do dia com próximos passos numerados; as últimas 24h dos serviços em que você mais commita, com os nomes e ambientes de `datadog_service_names` e `datadog_envs`. |
 | Auditoria e red team | Toda sexta uma auditoria lê uma área do agente e vira itens do backlog; todo dia um corpus de ataques conhecidos roda contra os guards. |
-| Segurança | Guard de envio, guard de Bash, guard de leitura, segredos só no Keychain. As regras e onde cada uma é aplicada estão em `knowledge/security-policy.md`; os testes, em `pepper/guard/test_guards.py`. |
+| Segurança | Guard de envio, guard de Bash, guard de leitura, segredos só no Keychain. As regras e onde cada uma é aplicada estão em `knowledge/security-policy.md`; os testes, em `hermes/guard/test_guards.py`. |
 
 ## Instalar
 
@@ -56,18 +56,18 @@ bash agent/install.sh
 Ele pergunta os seus valores (nome e emoji do agente, workspace do Slack, organização do GitHub, canal de controle...)
 e copia tudo para `~/<pasta>`. Em seguida, ele:
 
-- preenche o `pepper/config.json`;
+- preenche o `hermes/config.json`;
 - põe `AGENT_HOME` no `~/.zshenv`;
 - clona geovane-gc/claude-harness em `repos/` e liga `plugin/` a esse clone (só leitura);
 - gera o plist do launchd.
 
 ## Depois
 
-1. Revise o `pepper/config.json`: mais organizações em `github_orgs`, os hosts que podem aparecer em links em
+1. Revise o `hermes/config.json`: mais organizações em `github_orgs`, os hosts que podem aparecer em links em
    `allowed_link_hosts`, os nomes dos serviços no Datadog, os repos que nunca são mergeados (`no_merge_repos`), o time do Linear para cards novos (`linear_team`) ou `linear: false` se não usa Linear.
 2. Segredos no Keychain com `bin/secret set <nome>`, nunca no config.
-3. `python3 pepper/watch.py --dry --since 240` e leia o que ele faria.
-4. Carregue o plist do launchd (`pepper/launchd/watch.plist`).
+3. `python3 hermes/watch.py --dry --since 240` e leia o que ele faria.
+4. Carregue o plist do launchd (`hermes/launchd/watch.plist`).
 
 `knowledge/` começa só com as regras: o agente e as suas sessões o enchem. Para melhorar o agente numa sessão, use a
 skill `geovane:agent-evolve`.

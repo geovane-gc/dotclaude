@@ -6,7 +6,7 @@ REPOS="$HOME_DIR/repos"
 WORKTREES="$HOME_DIR/worktrees"
 # A bare repo name belongs to the first org in github_orgs; owner/repo names any other repo.
 ORG=$(/usr/bin/python3 -c 'import json,sys;print((json.load(open(sys.argv[1])).get("github_orgs") or [""])[0])' \
-  "$HOME_DIR/pepper/config.json" 2>/dev/null || true)
+  "$HOME_DIR/hermes/config.json" 2>/dev/null || true)
 
 usage() {
   cat >&2 <<USAGE
@@ -31,7 +31,7 @@ default_branch() {
 ensure() {
   local full=$1 repo=${1##*/}
   local path="$REPOS/$repo"
-  case "$full" in */*) ;; *) [ -n "$ORG" ] || { echo "no github_orgs in pepper/config.json" >&2; return 1; }; full="$ORG/$full" ;; esac
+  case "$full" in */*) ;; *) [ -n "$ORG" ] || { echo "no github_orgs in hermes/config.json" >&2; return 1; }; full="$ORG/$full" ;; esac
   if [ ! -d "$path/.git" ]; then
     git clone -q "https://github.com/$full.git" "$path" >&2
   fi
