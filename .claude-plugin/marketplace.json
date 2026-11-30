@@ -10,7 +10,7 @@
     {
       "name": "geovane",
       "source": "./",
-      "description": "Geovane's personal Claude Code harness: the engage engine (playbooks, trail, judge, engineer), the principles it reads, everyday tools (what, how, recall, commit, architect, reflect), and Hermes, a Slack agent that works on Slack for its owner (agent/ folder and the agent-evolve skill)."
+      "description": "Geovane's Claude Code harness, built on pstack by Lauren Tan: /geovane:engage picks one of 26 playbooks and carries a request to a verified pull request, with 32 principles, the engineer, judge, cleaner and delegate agents, safety hooks, run notes in <workspace>/.runs/, everyday tools (how, why, recall, catchup, commit, architect, reflect) and Hermes, a Slack agent (agent/ and agent-evolve)."
     },
     {
       "name": "statusline",
