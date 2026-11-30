@@ -12,9 +12,9 @@ Home: $AGENT_HOME (read README.md, CONVENTIONS.md, hermes/SPEC.md when it exists
 ## 2. Build where it belongs (CONVENTIONS.md)
 - The agent's behavior: `hermes/` (watch.py, lib/, skills/<task>/SKILL.md = system prompts of lean `claude -p` runs).
   Helpers: `bin/`. Knowledge: `knowledge/`. Install values: `hermes/config.json`.
-- `plugin/` is a link to the agent's clone of geovane-gc/claude-harness: never edit it there. A change to the harness
+- `plugin/` is a link to the agent's clone of geovane-gc/dotclaude: never edit it there. A change to the harness
   (engage, this skill) or to the agent folder every install starts from (`agent/` in that repo) is a pull request on
-  geovane-gc/claude-harness, through `/geovane:commit`.
+  geovane-gc/dotclaude, through `/geovane:commit`.
 - Security is not optional: knowledge/security-policy.md (send guard, no credentials, no environment access, Slack
   Connect blocked). After changing `hermes/guard/`, run `/usr/bin/python3 -m unittest hermes/guard/test_guards.py`.
 - Prefer code (Python stdlib, /usr/bin/python3) for anything deterministic; tokens only where judgment is needed.
@@ -30,7 +30,7 @@ Home: $AGENT_HOME (read README.md, CONVENTIONS.md, hermes/SPEC.md when it exists
 ## 4. Close the loop
 - `bin/backlog done <id> "<what changed, commit>"`; update hermes/SPEC.md and knowledge when facts changed.
 - Commit in $AGENT_HOME (`git -c user.name=Claude -c user.email=claude@localhost commit -- <files>`), naming the files.
-- A change that every install should get goes to `agent/` in geovane-gc/claude-harness too, by pull request.
+- A change that every install should get goes to `agent/` in geovane-gc/dotclaude too, by pull request.
 - Tell the owner in the control channel (one line with the agent's prefix) when a change affects how the agent behaves.
 
 ## Code knowledge comes out of here, it doesn't live here

@@ -1,111 +1,143 @@
-# geovane
+# dotclaude
 
-Minha harness pessoal do Claude Code, empacotada como plugin. O centro é o `/geovane:engage`, que leva
-uma mudança de um pedido em texto até um pull request aprovado, seguindo um
-playbook por tipo de trabalho.
+Geovane's [Claude Code](https://code.claude.com) setup in one repo. It is a plugin marketplace (`geovane`)
+with two plugins, plus curated `~/.claude` dotfiles and a Slack agent:
 
-## Instalação
+| Path | What it is |
+|---|---|
+| `./` (plugin `geovane`) | The personal harness: `/geovane:engage` and its playbooks, the principles it reads, everyday tools, agents and hooks. |
+| `plugins/statusline/` (plugin `statusline`) | A status line mod: git state, PR, signed-in account, model and effort, context and usage-limit bars, the running turn and active agents. |
+| `config/` | Curated, non-sensitive dotfiles from `~/.claude`: `settings.json`, `CLAUDE.md`, `RTK.md`, `statusline.sh`, an agent and two skills. |
+| `agent/` | Hermes, a Slack agent that works on Slack for its owner. |
+
+This repo was `geovane-gc/claude-harness`; `geovane-gc/claude-config` was merged into it with its history.
+GitHub redirects the old URLs.
+
+## Install
 
 ```
-/plugin marketplace add git@github.com:geovane-gc/claude-harness.git
-/plugin install geovane@geovane-harness
+/plugin marketplace add geovane-gc/dotclaude
+/plugin install geovane@geovane
+/plugin install statusline@geovane
 /geovane:setup
 ```
 
-No diálogo de enable, ou depois em `/config` no plugin geovane, defina:
+The repo is private: if the short form fails, add it with the SSH URL
+(`/plugin marketplace add git@github.com:geovane-gc/dotclaude.git`).
 
-| Opção | Para quê | Padrão |
+When you enable the plugin, or later in `/config` on the geovane plugin, set:
+
+| Option | What for | Default |
 |---|---|---|
-| Repos folder (`workspace`) | A pasta com os seus repos. As runs guardam as notas em `<workspace>/.runs/`. | `~/projects` |
+| Repos folder (`workspace`) | The folder with your repos. Runs keep their notes in `<workspace>/.runs/`. | `~/projects` |
 
-O `/geovane:setup` confere o que falta nesta máquina e pode rodar quantas vezes quiser. Ele verifica
-a pasta dos repos e o CLI (`git`, `gh`,
-`jq`, `python3`, `docker`).
+`/geovane:setup` checks what this machine is missing and can run any number of times. It checks the repos
+folder and the CLIs (`git`, `gh`, `jq`, `python3`, `docker`).
 
-## Como usar cada coisa
+## The harness (`geovane` plugin)
 
 ### Engine
 
-**`/geovane:engage <pedido>`** é o comando do dia a dia. Exemplos:
+**`/geovane:engage <request>`** is the everyday command. Examples:
 
 ```
-/geovane:engage o export de CSV quebra com acentos, corrige
-/geovane:engage o PR https://github.com/<owner>/<repo>/pull/750 tá com comentários, resolve
-/geovane:engage revisa o PR 760 antes de eu pedir aprovação
-/geovane:engage mergeia meus PRs aprovados
-/geovane:engage como implementar rate limiting nessa API? quais os padrões de mercado e as opções
+/geovane:engage the CSV export breaks on accented characters, fix it
+/geovane:engage PR https://github.com/<owner>/<repo>/pull/750 has comments, resolve them
+/geovane:engage review PR 760 before I ask for approval
+/geovane:engage merge my approved PRs
+/geovane:engage how should we add rate limiting to this API? what are the common patterns and options
 ```
 
-Ele escolhe o playbook, cria uma task por passo e roda. O pedido fica
-em `<workspace>/.runs/<assunto>/task.md`.
-No fim, a resposta traz o que mudou e para quem, a prova, as decisões, os princípios usados e o custo
-da run.
+It picks the playbook, creates one task per step and runs it. The request is kept in
+`<workspace>/.runs/<topic>/task.md`. At the end, the answer says what changed and for whom, the proof, the
+decisions, the principles used and the cost of the run.
 
-| Playbook | Quando ele entra |
+| Playbook | When it applies |
 |---|---|
-| Bug fix | Algo quebrado: erro, fluxo travado, CI vermelho na main. Reproduz primeiro. |
-| Feature | Comportamento novo. |
-| Refactoring | A estrutura muda e o comportamento não. Fixa o comportamento com testes antes. |
-| Discovery | Como algo pode ser construído, antes de pedir a mudança: padrões de mercado, como outros implementam, as opções e seus trade-offs. Para na recomendação; construir é outro pedido. |
-| PR babysit | PR aberto com comentários, conflito ou CI vermelho. Vigia em background e corrige até aprovar. |
-| PR review | Revisar um PR, seu ou de outra pessoa, com as lentes de efeitos colaterais, padrão, escopo e companions. |
-| Merge and deploy | Mergear na ordem certa e fazer deploy do jeito que o repo faz. Produção sempre volta para você. |
-| Harness change | Mudar uma skill, um agente, um hook ou um princípio. Mostra cenários antes de aplicar. |
+| Bug fix | Something is broken: an error, a stuck flow, red CI on main. Reproduces first. |
+| Feature | New behavior. |
+| Refactoring | The structure changes and the behavior does not. Pins the behavior with tests first. |
+| Discovery | How something could be built, before asking for the change: common patterns, how others do it, the options and their trade-offs. Stops at the recommendation; building is a separate request. |
+| PR babysit | An open PR with comments, conflicts or red CI. Watches in the background and fixes until approved. |
+| PR review | Review a PR, yours or someone else's, through the lenses of side effects, pattern, scope and companions. |
+| Merge and deploy | Merge in the right order and deploy the way the repo does. Production always comes back to you. |
+| Harness change | Change a skill, an agent, a hook or a principle. Shows scenarios before applying. |
 
-Antes de um playbook de código, o engine lê as regras do próprio repo (`CLAUDE.md`, `REVIEW.md`,
-`.claude/rules/`) e decide se outro repo (infra, deploy, lib compartilhada) precisa mudar junto.
+Before a code playbook, the engine reads the repo's own rules (`CLAUDE.md`, `REVIEW.md`, `.claude/rules/`)
+and decides whether another repo (infra, deploy, a shared lib) has to change too.
 
-**`trail`** e **`spec`** são usados pelo engine: o `trail` grava decisões e fatos em
-`.runs/<assunto>/trail.md`, e o `spec` escreve no `docs/` do repo o que o código não diz.
+**`trail`** and **`spec`** are used by the engine: `trail` records decisions and facts in
+`.runs/<topic>/trail.md`, and `spec` writes into the repo's `docs/` what the code does not say.
 
-### Ferramentas
+### Tools
 
-| Comando | Para quê |
+| Command | What for |
 |---|---|
-| `/geovane:how como funciona a autenticação nesse repo?` | Explicação de um subsistema, escrita por um coordenador que manda exploradores ler o código. |
-| `/geovane:architect` | Esboça tipos e assinaturas antes do código, comparando pelo menos duas formas. |
-| `/geovane:commit` | Commita, faz push e abre o PR. Escolhe o branch, um PR por coisa. |
-| `/geovane:what` | Reescreve a última resposta em palavras simples. |
-| `/geovane:catchup` | Onde o trabalho está, o que mudou e qual decisão espera você. |
-| `/geovane:recall <tema>` | Reconstrói um tema a partir das conversas e memórias passadas e confere os PRs hoje. |
-| `/geovane:reflect` | Revisa a run: o que deu certo, o que foi contornado. |
+| `/geovane:how how does auth work in this repo?` | An explanation of a subsystem, written by a coordinator that sends explorers to read the code. |
+| `/geovane:architect` | Sketches types and signatures before code, comparing at least two shapes. |
+| `/geovane:commit` | Commits, pushes and opens the PR. Picks the branch, one PR per thing. |
+| `/geovane:what` | Rewrites the last answer in plain words. |
+| `/geovane:catchup` | Where the work stands, what changed and which decision waits for you. |
+| `/geovane:recall <topic>` | Rebuilds a topic from past conversations and memories and checks the PRs today. |
+| `/geovane:reflect` | Reviews the run: what went well, what was worked around. |
 
-### Agentes
+### Agents
 
-| Agente | Papel |
+| Agent | Role |
 |---|---|
-| `geovane:engineer` | Escreve teste e código num worktree (`<repo>/.claude/worktrees/`). Teste vermelho, depois verde. Não commita: quem commita é a skill `commit`. |
-| `geovane:judge` (+ `judge-finder`, `judge-verifier`) | Julga um artefato contra uma rubrica. Só ficam os achados que sobrevivem à verificação. |
-| `geovane:cleaner` | Revisa texto de harness (skill, agente, doc) cortando ruído para quem lê. |
-| `geovane:delegate` | Delegado genérico. Quem chama precisa dizer o modelo (sonnet/opus) e o effort. |
+| `geovane:engineer` | Writes tests and code in a worktree (`<repo>/.claude/worktrees/`). Red test, then green. Does not commit: the `commit` skill does. |
+| `geovane:judge` (+ `judge-finder`, `judge-verifier`) | Judges an artifact against a rubric. Only findings that survive verification are kept. |
+| `geovane:cleaner` | Reviews harness text (skill, agent, doc), cutting noise for the reader. |
+| `geovane:delegate` | Generic delegate. The caller must name the model (sonnet/opus) and the effort. |
 
-## Hermes, o agente do Slack
+### Hooks
 
-O Hermes 🪽 trabalha no Slack em seu nome: faz a triagem do que chega a você, responde o que confirmou na fonte e te
-pergunta o resto num canal privado, lê e, quando você manda, abre ou atualiza cards no Linear, cuida dos seus PRs, revisa os PRs em que pedem a sua review, e manda a revisão do
-dia e os achados do Datadog. Ele roda numa pasta própria, fora do plugin, com o `launchd`. Workspace do Slack,
-organizações do GitHub, canais e serviços vêm do config da instalação.
+Each hook acts only inside the plugin's agents (`geovane:*`), except `commit-opened-watch`, which acts after
+the `geovane:commit` skill. Outside them, your session is left as it is.
+
+- `git-safety`: blocks force push, `rm -r`, `git reset --hard` and other commands that throw work away, and
+  names the recoverable path. Also blocks `git commit` from the `engineer`.
+- `agent-model-cap`: a `delegate` spawn must name the model and the effort.
+- `agent-spawn-check`: refuses at spawn time what would fail inside the agent.
+- `agent-wait`: after a background spawn, the caller waits for the answer.
+- `commit-opened-watch`: when `/geovane:commit` opens a PR, the session starts watching it.
+
+## The statusline plugin
+
+`plugins/statusline` draws a status line under the prompt. Install it with
+`/plugin install statusline@geovane`; `config/settings.json` already enables `statusline@geovane`. It was
+
+## Dotfiles (`config/`)
+
+`config/` is a curated subset of `~/.claude`, not a full backup. Its `.gitignore` is an allowlist: everything
+in `config/` is ignored unless it is re-included there, so a new file needs a vetted `!path` line. Never add
+credentials, history, transcripts or employer-confidential notes. See [`config/README.md`](config/README.md).
+
+```sh
+git clone git@github.com:geovane-gc/dotclaude.git ~/dotclaude
+ln -sf ~/dotclaude/config/settings.json ~/.claude/settings.json
+ln -sf ~/dotclaude/config/CLAUDE.md     ~/.claude/CLAUDE.md
+ln -sf ~/dotclaude/config/RTK.md        ~/.claude/RTK.md
+cp -R  ~/dotclaude/config/agents/*      ~/.claude/agents/
+cp -R  ~/dotclaude/config/skills/*      ~/.claude/skills/
+```
+
+## Hermes, the Slack agent
+
+Hermes 🪽 works on Slack on your behalf: it triages what reaches you, answers what it confirmed at the source
+and asks you the rest in a private channel, reads Linear cards and, when you say so, opens or updates them,
+looks after your PRs, reviews the PRs where your review is requested, and sends the daily review and the
+Datadog findings. It runs from its own folder, outside the plugin, under `launchd`. The Slack workspace,
+GitHub organizations, channels and services come from the install's config.
 
 ```
 bash agent/install.sh
 ```
 
-A pasta [`agent/`](agent/README.md) explica o que ele faz, como instalar e como atualizar. Para mudar o agente numa
-sessão, use a skill `geovane:agent-evolve`.
+The [`agent/`](agent/README.md) folder explains what it does, how to install it and how to update it. To
+change the agent in a session, use the `geovane:agent-evolve` skill.
 
-## Hooks
+## Changes
 
-Cada hook age só dentro dos agentes do plugin (`geovane:*`), menos o `commit-opened-watch`, que age
-depois da skill `geovane:commit`. Fora deles, a sua sessão fica como está.
-
-- `git-safety`: bloqueia force push, `rm -r`, `git reset --hard` e outros comandos que jogam
-  trabalho fora, e diz o caminho recuperável. Também bloqueia o `git commit` do `engineer`.
-- `agent-model-cap`: um spawn do `delegate` precisa dizer o modelo e o effort.
-- `agent-spawn-check`: recusa no spawn o que falharia dentro do agente.
-- `agent-wait`: depois de um spawn em background, quem chamou espera a resposta.
-- `commit-opened-watch`: quando a `/geovane:commit` abre um PR, a sessão começa a vigiá-lo.
-
-## Mudanças
-
-Para mudar algo, edite este repo e atualize o plugin (`/plugin marketplace update geovane-harness`). Uma
-edição feita direto no cache do plugin some no próximo update.
+To change something, edit this repo and update the marketplace (`/plugin marketplace update geovane`). An
+edit made directly in the plugin cache is lost on the next update.
