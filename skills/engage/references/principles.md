@@ -1,7 +1,7 @@
 # Principles
 
 Each line names a principle, when it applies and what it says. The full text is in
-`../../../principles/principle-<name>/SKILL.md`.
+`../../principle-<name>/SKILL.md`.
 
 - **attack-the-premise**: Apply when two or more fixes that share one premise have failed the same gate. Take a census of which actors hold the imbalance before the next fix, then question the premise instead of writing another fix that assumes it.
 - **boundary-discipline**: Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.

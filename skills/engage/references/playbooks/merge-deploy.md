@@ -3,7 +3,7 @@ it again. A merge of an infrastructure or deploy-config pull request applies it:
 CI posted first. Production needs the user's word for it, as the engage skill's Autonomy says;
 without it, show the exact command and wait.
 
-The scripts are in `../../scripts/` and `../../../../tools/commit/scripts/`.
+The scripts are in `../../scripts/` and `../../../commit/scripts/`.
 
 1. List the pull requests: the ones the request names, or
    `gh search prs --author @me --state open --json url,title`.

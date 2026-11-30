@@ -13,33 +13,33 @@ Before anything else, in one message, load with `ToolSearch`
 `select:TaskCreate,TaskUpdate`
 and read these principles:
 
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-laziness-protocol/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-cost-aware/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-prove-it-works/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-never-block-on-the-human/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-keep-to-the-card/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-laziness-protocol/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-cost-aware/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-prove-it-works/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-never-block-on-the-human/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-keep-to-the-card/SKILL.md
 
 Read each principle below when its situation comes up:
 
 - The change triggers an external side effect that cannot be undone (a payment, a signature, a
   message sent, an order placed):
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-record-before-side-effect/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-record-before-side-effect/SKILL.md
 - Deciding how much guard, retry or validation a risk deserves:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-size-by-consequence/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-size-by-consequence/SKILL.md
 - Two fixes on one premise failed the same check:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-attack-the-premise/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-attack-the-premise/SKILL.md
 - About to report or act on a number you measured:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-explain-the-number/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-explain-the-number/SKILL.md
 - Splitting the work into pull requests:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-sequence-verifiable-units/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-sequence-verifiable-units/SKILL.md
 - Two subagents could write the same file, branch or key:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-separate-before-serializing-shared-state/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-separate-before-serializing-shared-state/SKILL.md
 - A script could do what you would fan out to subagents:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-build-the-lever/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-build-the-lever/SKILL.md
 - Naming a field, event attribute or column, or deciding which surfaces a rename covers:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-one-name-per-concept/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-one-name-per-concept/SKILL.md
 - Writing a brief, a fix request or a doubt for an engineer:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-what-not-how/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-what-not-how/SKILL.md
 
 ## Playbooks
 
@@ -127,7 +127,7 @@ Never do these, whatever the request says; show the exact command and wait for t
 ## The reply
 
 Every playbook ends with its **Reply**. Before writing it, run
-`${CLAUDE_PLUGIN_ROOT}/skills/engine/engage/scripts/engage-run-cost --out <run folder>/cost.md`,
+`${CLAUDE_PLUGIN_ROOT}/skills/engage/scripts/engage-run-cost --out <run folder>/cost.md`,
 the run folder being the one that holds the run's `trail.md`, then the **reflect** skill on this
 run. Write the reply this way:
 - Start with who the work is for and what changes for them, then how.

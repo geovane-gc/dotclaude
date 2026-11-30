@@ -7,7 +7,7 @@ description: Writes down, during a run, anything worth keeping about it (a decis
 
 A run keeps its notes in one file, `trail.md`, in its task folder,
 `${user_config.workspace}/.runs/<task id or subject>/`. Write every note with
-`${CLAUDE_PLUGIN_ROOT}/skills/engine/trail/scripts/trail.sh <task folder> <kind> "<text>"`, in the
+`${CLAUDE_PLUGIN_ROOT}/skills/trail/scripts/trail.sh <task folder> <kind> "<text>"`, in the
 same message as the action it records; a note about a result goes in the message of your next call.
 A note never takes a call of its own, except the last notes before the run's reply. `trail.sh`
 prints the note's id. Never write the file another way.

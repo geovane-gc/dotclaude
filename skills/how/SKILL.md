@@ -13,7 +13,7 @@ The run folder is the one the caller names, or `${user_config.workspace}/.runs/h
 when it names none, `<slug>` naming the question in up to five words of kebab-case.
 
 1. Fill `templates/request.md` and write it to `<run folder>/how/request.md`.
-2. Spawn the coordinator with: "Read `${CLAUDE_PLUGIN_ROOT}/skills/tools/how/references/coordinator-prompt.md`
+2. Spawn the coordinator with: "Read `${CLAUDE_PLUGIN_ROOT}/skills/how/references/coordinator-prompt.md`
    and follow it. Your request is `<run folder>/how/request.md`."
 3. Answer with the explanation's path. When a person asked the question, follow the path with the
    file's text unchanged. A step of a run decides from the answer and hands the path on; it opens

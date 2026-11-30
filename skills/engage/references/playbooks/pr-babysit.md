@@ -42,7 +42,7 @@ The scripts are in `../../scripts/`.
    - an item that needs a decision about money, security, data or a migration: no reply.
 
    Name in your reply each item the engineer left for a decision, with what it found.
-6. `APPROVED`: when the user said to merge, run `../../../../tools/commit/scripts/merge.sh <pr url>`:
+6. `APPROVED`: when the user said to merge, run `../../../commit/scripts/merge.sh <pr url>`:
    it merges, or says what stops it. Tell the user, in the reply,
    the link, who approved it, the checks count, each open thread (its link, who opened it, its first
    line), each warning (its check, its conclusion or annotations, its link), and merge.sh's answer.

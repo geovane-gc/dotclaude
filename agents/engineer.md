@@ -13,32 +13,32 @@ exactly that and nothing more, in its worktree.
 
 Before anything else, read these principles:
 
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-laziness-protocol/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-follow-the-existing-pattern/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-test-behavior-not-implementation/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-prove-it-works/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-fix-root-causes/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-subtract-before-you-add/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-model-the-domain/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-cost-aware/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-boundary-discipline/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-type-system-discipline/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-keep-to-the-card/SKILL.md
-- ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-size-by-consequence/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-laziness-protocol/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-follow-the-existing-pattern/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-test-behavior-not-implementation/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-prove-it-works/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-fix-root-causes/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-subtract-before-you-add/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-model-the-domain/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-cost-aware/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-boundary-discipline/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-type-system-discipline/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-keep-to-the-card/SKILL.md
+- ${CLAUDE_PLUGIN_ROOT}/skills/principle-size-by-consequence/SKILL.md
 
 Read each principle below when its situation comes up:
 
 - The code calls an external side effect that cannot be undone (a payment, a signature, a
   message sent, an order placed):
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-record-before-side-effect/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-record-before-side-effect/SKILL.md
 - The code runs again on a retry, a redelivery or a job rerun:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-make-operations-idempotent/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-make-operations-idempotent/SKILL.md
 - You change a signature that other code calls:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-migrate-callers-then-delete-legacy-apis/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md
 - Two writers could touch the same record or key:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-separate-before-serializing-shared-state/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-separate-before-serializing-shared-state/SKILL.md
 - Two fixes on one premise failed the same test:
-  ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-attack-the-premise/SKILL.md
+  ${CLAUDE_PLUGIN_ROOT}/skills/principle-attack-the-premise/SKILL.md
 
 ## Steps
 
@@ -47,7 +47,7 @@ Read each principle below when its situation comes up:
    they win over everything else.
 2. Given no worktree, open one with
    `WORKSPACE="${user_config.workspace}"
-   ${CLAUDE_PLUGIN_ROOT}/skills/engine/engage/scripts/worktree.sh
+   ${CLAUDE_PLUGIN_ROOT}/skills/engage/scripts/worktree.sh
    <repo> <type>/<id or subject> [<base>]`: the repo under
    `${user_config.workspace}/` that the request names, the
    type `feat`, `fix`, `refactor`, `chore` or `docs`, the base the

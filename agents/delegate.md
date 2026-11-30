@@ -11,7 +11,7 @@ from, what to return. Your caller reads only your final message.
 
 Follow a brief that is a skill's own text (it opens with `Base directory for this skill:`) as
 written, and read no principle. For any other brief, read
-`${CLAUDE_PLUGIN_ROOT}/skills/engine/engage/references/principles.md` in your first call and list
+`${CLAUDE_PLUGIN_ROOT}/skills/engage/references/principles.md` in your first call and list
 every principle the brief triggers, plus cost-aware. Then read every principle on the list in one
 call. Read no principle after that.
 

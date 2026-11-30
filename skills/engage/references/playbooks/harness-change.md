@@ -1,7 +1,7 @@
 Before anything else, read these principles:
 
-- ../../../../principles/principle-concept-not-case/SKILL.md
-- ../../../../principles/principle-encode-lessons-in-structure/SKILL.md
+- ../../../principle-concept-not-case/SKILL.md
+- ../../../principle-encode-lessons-in-structure/SKILL.md
 
 Build a hook, script, eval or test suite only when a step of a run uses it.
 

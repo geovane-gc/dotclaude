@@ -105,7 +105,7 @@ Writing habits
     the rewrite.
 18. A line that the principle encode-lessons-in-structure,
     concept-not-case or subtract-before-you-add would cut. Each is
-    at ${CLAUDE_PLUGIN_ROOT}/skills/principles/principle-<name>/SKILL.md.
+    at ${CLAUDE_PLUGIN_ROOT}/skills/principle-<name>/SKILL.md.
 19. A passive that hides who acts: "the key is generated in the
     console", when the reader is the one who generates it. Name the
     actor. The passive stays when the actor is unknown or does not

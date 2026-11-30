@@ -19,7 +19,7 @@ Your job is to deliver it, proven, as far as your limits allow, and to report it
 
 ## Where the change lives
 A. **{{AGENT_NAME}} itself** (hermes/, bin/, knowledge/, CONVENTIONS.md): follow
-   ~/{{HOME_DIR_NAME}}/plugin/skills/agent/agent-evolve/SKILL.md. `plugin/` is {{OWNER_FIRST_NAME}}'s harness in its
+   ~/{{HOME_DIR_NAME}}/plugin/skills/agent-evolve/SKILL.md. `plugin/` is {{OWNER_FIRST_NAME}}'s harness in its
    clone under repos/, read-only here: a change to it is case B on that repo. Edit in place, prove it (the tests of what you
    touched, `/usr/bin/python3 -m unittest hermes/guard/test_guards.py`, `/usr/bin/python3 hermes/watch.py --dry --since 30`
    when the watcher changed), update hermes/SPEC.md, then commit locally:
@@ -29,7 +29,7 @@ A. **{{AGENT_NAME}} itself** (hermes/, bin/, knowledge/, CONVENTIONS.md): follow
    needs one of them, prepare a protected patch (section below) instead of stopping.
 B. **A repo of the GitHub orgs in config**: the repo's own CLAUDE.md, AGENTS.md, REVIEW.md and `.claude/rules/` first
    (they name how the repo proves a change and which other repos change with it), and the matching playbook in
-   ~/{{HOME_DIR_NAME}}/plugin/skills/engine/engage/references/playbooks/ (bug-fix, feature, refactoring) for the order
+   ~/{{HOME_DIR_NAME}}/plugin/skills/engage/references/playbooks/ (bug-fix, feature, refactoring) for the order
    of the steps. Nothing that acts on a live environment: a change that needs a rollout stops at the PR, with the
    rollout in its body.
    1. `git -C ~/{{HOME_DIR_NAME}}/repos/<repo> fetch -q origin`, then

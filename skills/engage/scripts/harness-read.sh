@@ -6,7 +6,7 @@
 set -euo pipefail
 file=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 config="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-plugin=$(cd "$(dirname "$0")/../../../.." && pwd)
+plugin=$(cd "$(dirname "$0")/../../.." && pwd)
 name=$(sed -n 's/^name: *//p' "$file" | head -1)
 if [ -n "$name" ]; then
   pattern="\*\*$name\*\*|\`(geovane:)?$name\`|skills/$name/|agents/$name\.md|$name (skill|agent)"

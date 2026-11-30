@@ -4,12 +4,6 @@
   "author": {
     "name": "Geovane"
   },
-  "skills": [
-    "./skills/engine/",
-    "./skills/principles/",
-    "./skills/tools/",
-    "./skills/agent/"
-  ],
   "userConfig": {
     "workspace": {
       "type": "string",
