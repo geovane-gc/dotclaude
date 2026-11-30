@@ -7,7 +7,7 @@
 - every skills/<name>/SKILL.md has frontmatter with `name` (equal to its folder) and `description`
 - every shell script passes `bash -n`, every Python file compiles
 - every os.path.join(ROOT, '<literal>', ...) path in hooks/scripts exists
-- every principle-* skill is indexed in skills/engage/SKILL.md and skills/engage/references/principles.md
+- every principle-* skill is indexed in skills/engage/SKILL.md, and in skills/engage/references/principles.md by its description
 Prints one FAIL line per problem and exits 1 when there is any.
 """
 import json
@@ -101,6 +101,14 @@ for name in principles:
     short = name[len("principle-"):]
     if f"**{short}**" not in index:
         problems.append(f"skills/engage/references/principles.md: no line for {name}")
+    else:
+        fm = open(os.path.join(ROOT, "skills", name, "SKILL.md"), encoding="utf-8").read().split("---")[1]
+        desc = re.search(r"^description:\s*(.*)$", fm, re.M).group(1).strip()
+        if desc in (">-", ">"):
+            desc = " ".join(l.strip() for l in fm.split("description:")[1].split("\n")[1:] if l.startswith("  "))
+        desc = desc.strip('"').replace('\\"', '"')
+        if f"- **{short}**: {desc}" not in index:
+            problems.append(f"skills/engage/references/principles.md: the line for {name} is not its description")
     if f"../{name}/SKILL.md" not in engage and not re.search(
         r"\*\*" + r"[^*]*".join(re.escape(w) for w in short.split("-")) + r"[^*]*\*\*", engage, re.I
     ):

@@ -39,6 +39,11 @@ Tell the user, once, what changes in their sessions:
 
 Nothing outside the plugin's agents is blocked.
 
+## 4. Models
+
+Say that every role runs on its default model until the user runs `/geovane:setup-models`, which writes
+`~/.claude/rules/geovane-models.md`, unless that file already exists.
+
 ## Answer
 
 One line per item: ✅ ready, or ❌ with the one command or step that fixes it.

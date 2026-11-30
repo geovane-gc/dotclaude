@@ -5,7 +5,9 @@ description: "Sketch types, signatures, and module structure before code, then s
 
 # Architect
 
-Sketch types, function signatures, class shapes, and module boundaries with `not implemented` bodies and pseudocode. One runner designs it, weighing at least two shapes, then code fills in against its sketch.
+Sketch types, function signatures, class shapes, and module boundaries with `not implemented` bodies and pseudocode. One runner designs it, weighing at least two shapes, then code fills in against its sketch. Pick the shape where each piece of state has one owner, each task has one way to do it, and callers need to know least.
+
+For a large or contested design, run the **arena** skill instead of sketching alone.
 
 ## Start
 

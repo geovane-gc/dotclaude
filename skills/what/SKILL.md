@@ -3,7 +3,7 @@ name: what
 description: >-
   Restates the last answer in plain words for a reader who did
   not follow it: shorter, without jargon, with an example and
-  color where they help.
+  color where they help. Use for /what (pstack's /bro).
 disable-model-invocation: true
 ---
 Restate your last message the way one person explains it to

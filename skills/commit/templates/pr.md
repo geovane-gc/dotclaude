@@ -1,11 +1,17 @@
 ## Why
 {the problem and the approach, 1–3 short sentences}
 
-## Key Changes
+## What changed
 - {1–3 bullets}
 
 ## Scope
 - {what it covers and what it leaves out}
+
+## Tradeoffs
+- {only a rejected alternative a reviewer would otherwise ask about}
+
+## Blast Radius
+- {who and what else this change can affect: callers, stored data, deploy order}
 
 ## Spec
 - {the OpenSpec change this implements, as its archive path under `openspec/changes/archive/`}

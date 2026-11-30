@@ -69,7 +69,7 @@ The default answer is `/engage`, which runs most of the others when its steps ne
 | Know why code is shaped this way, or where a number came from | [`/why`](../why/SKILL.md) |
 | Understand a change or subsystem, explained plainly | [`/teach`](../teach/SKILL.md) |
 | Catch up on their own recent work on a topic | [`/recall`](../recall/SKILL.md) |
-| Catch up on what changed in this chat since their last message, in plain words and small visuals, with every item waiting on them listed and decidable from the reply alone | [`/catchup`](../catchup/SKILL.md) |
+| Catch up on what changed in this chat since their last message, in plain words and small visuals, with each decision waiting on them, one at a time | [`/catchup`](../catchup/SKILL.md) |
 | Catch up like `/catchup`, in a short subtitled video of slides, with the waiting calls as text under it | [`/catchup-video`](../catchup-video/SKILL.md) |
 | Know what a small diff could break outside itself | [`/blast-radius`](../blast-radius/SKILL.md) |
 | Settle types and module shape before code that crosses a function boundary | [`/architect`](../architect/SKILL.md) |
@@ -95,6 +95,10 @@ The default answer is `/engage`, which runs most of the others when its steps ne
 | Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
 | Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
+| Commit, push and open a pull request, one per thing, with the branch picked from the repo's state | [`/commit`](../commit/SKILL.md) |
+| Write into a repo's `docs/` what the code cannot tell | [`/spec`](../spec/SKILL.md) |
+| Check what the plugin needs on this machine (the repos folder, `git`, `gh`, `jq`, `python3`, `docker`) | [`/setup`](../setup/SKILL.md) |
+| Work on their Hermes Slack agent or an item of its backlog | [`/agent-evolve`](../agent-evolve/SKILL.md) |
 | Find their way around the harness | `/engage-help` |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
