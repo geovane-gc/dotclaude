@@ -1,16 +1,21 @@
 {
-  "name": "geovane-harness",
+  "name": "geovane",
   "owner": {
-    "name": "Geovane"
+    "name": "Geovane Cazal"
   },
   "metadata": {
-    "description": "Geovane's personal Claude Code marketplace."
+    "description": "Geovane's Claude Code marketplace: the geovane harness and the statusline mod."
   },
   "plugins": [
     {
       "name": "geovane",
       "source": "./",
       "description": "Geovane's personal Claude Code harness: the engage engine (playbooks, trail, judge, engineer), the principles it reads, everyday tools (what, how, recall, commit, architect, reflect), and Hermes, a Slack agent that works on Slack for its owner (agent/ folder and the agent-evolve skill)."
+    },
+    {
+      "name": "statusline",
+      "source": "./plugins/statusline",
+      "description": "Mod: a status line under the prompt with git state, model and effort, context and usage-limit bars, the running turn and active agents."
     }
   ]
 }

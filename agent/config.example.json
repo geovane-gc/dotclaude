@@ -82,6 +82,6 @@
   "max_parallel_builds": 1,
   "audit_timeout_minutes": 60,
   "draft_only": false,
-  "harness_repo": "geovane-gc/claude-harness",
+  "harness_repo": "geovane-gc/dotclaude",
   "harness_path": "agent"
 }

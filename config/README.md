@@ -1,11 +1,13 @@
-# claude-config
+# config
 
-Curated, non-sensitive subset of my [Claude Code](https://code.claude.com) setup (`~/.claude`).
+Curated, non-sensitive subset of my [Claude Code](https://code.claude.com) setup (`~/.claude`). It used to be
+its own repo, `geovane-gc/claude-config`, and now lives in `config/` of
+[geovane-gc/dotclaude](https://github.com/geovane-gc/dotclaude), with its history.
 
 This is **not** a full backup. It contains only files that are safe to keep in version
 control — no credentials, no prompt history, no transcripts, no employer-confidential
-infrastructure notes. See `.gitignore` for the full allowlist and the list of what is
-deliberately excluded.
+infrastructure notes. See `config/.gitignore` for the full allowlist and the list of what is
+deliberately excluded: everything in `config/` is ignored unless that file re-includes it.
 
 ## Contents
 
@@ -17,31 +19,36 @@ deliberately excluded.
 | `agents/code-simplifier.md` | Custom subagent: post-hoc code simplification pass |
 | `skills/smart-commit/` | Group changes into conventional commits, push, optionally open a PR |
 | `skills/linear-notion-sync/` | One-way sync of Linear issues into a Notion database |
-| `plugins/statusline/` | Status line mod (plugin): git state, PR, signed-in account, model/effort, context + usage-limit bars, running turn, agents. |
+
+The status line plugin lives at the repo root, in `plugins/statusline/`.
 
 ## Install
 
 ```sh
 # back up your current setup first
-mv ~/.claude ~/.claude.bak 2>/dev/null || true
-git clone git@github.com:geovane-gc/claude-config.git ~/.claude-config
+cp -R ~/.claude ~/.claude.bak 2>/dev/null || true
+git clone git@github.com:geovane-gc/dotclaude.git ~/dotclaude
 
 # symlink or copy the pieces you want
-ln -sf ~/.claude-config/settings.json   ~/.claude/settings.json
-ln -sf ~/.claude-config/statusline.sh   ~/.claude/statusline.sh
-cp -R  ~/.claude-config/agents/*        ~/.claude/agents/
-cp -R  ~/.claude-config/skills/*        ~/.claude/skills/
+ln -sf ~/dotclaude/config/settings.json   ~/.claude/settings.json
+ln -sf ~/dotclaude/config/statusline.sh   ~/.claude/statusline.sh
+ln -sf ~/dotclaude/config/CLAUDE.md       ~/.claude/CLAUDE.md
+ln -sf ~/dotclaude/config/RTK.md          ~/.claude/RTK.md
+cp -R  ~/dotclaude/config/agents/*        ~/.claude/agents/
+cp -R  ~/dotclaude/config/skills/*        ~/.claude/skills/
 chmod +x ~/.claude/statusline.sh
 ```
 
 ### Status line plugin
 
-The repo is also a plugin marketplace (`geovane`). In any profile:
+The repo is a plugin marketplace (`geovane`). In any profile:
 
 ```sh
-claude plugin marketplace add geovane-gc/claude-config
+claude plugin marketplace add geovane-gc/dotclaude
 claude plugin install statusline@geovane --scope user
 ```
+
+`settings.json` already lists the marketplace under `extraKnownMarketplaces` and enables `statusline@geovane`.
 
 `statusline.sh` needs [`jq`](https://jqlang.org/). The 5h/7d usage segment only renders
 for Claude.ai Pro/Max accounts, after the first API response of a session.

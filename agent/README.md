@@ -1,79 +1,88 @@
-# Hermes, o agente do Slack
+# Hermes, the Slack agent
 
-O Hermes trabalha no Slack em seu nome. Ele lê o que chega a você (DMs, menções, threads em que você está, PRs
-anunciados pelo CI), responde o que confirmou na fonte, pergunta a você o que só você decide, cuida dos seus PRs no
-GitHub e revisa os PRs em que pedem a sua review. Tudo o que muda de uma pessoa para outra (workspace do Slack,
-organizações do GitHub, canais, nomes de serviço no Datadog) vem do `hermes/config.json`, nunca do código.
+Hermes works on Slack on your behalf. It reads what reaches you (DMs, mentions, threads you are in, PRs
+announced by CI), answers what it confirmed at the source, asks you what only you decide, looks after your PRs on
+GitHub and reviews the PRs where your review is requested. Everything that differs from one person to another
+(Slack workspace, GitHub organizations, channels, Datadog service names) comes from `hermes/config.json`, never
+from the code.
 
-O nome e o emoji são escolhidos na instalação: o padrão é Hermes 🪽. O código mora em `hermes/`.
+The name and emoji are chosen at install time: the default is Hermes 🪽. The code lives in `hermes/`.
 
-## Onde você fala com ele
+## Where you talk to it
 
-No **canal de controle**: um canal privado só seu com o agente, que você cria antes de instalar. Por ali:
+In the **control channel**: a private channel of your own with the agent, which you create before installing.
+There:
 
-- ele te pergunta o que só você decide, e você responde na thread;
-- uma mensagem sua sem o prefixo dele é uma ordem; um pedido maior vira item do backlog;
-- um rascunho chega com ✅ (envia exatamente aquele texto), ✏️ (você responde) e ❌ (descarta): a sua reação decide;
-- às 19h vem a revisão do dia, e você responde "1 sim, 2 não, 3 depois";
-- às 8h vêm os achados do Datadog e os lembretes do dia.
+- it asks you what only you decide, and you answer in the thread;
+- a message of yours without its prefix is an order; a bigger request becomes a backlog item;
+- a draft arrives with ✅ (sends exactly that text), ✏️ (you reply) and ❌ (discards): your reaction decides;
+- at 19:00 the daily review arrives, and you answer "1 yes, 2 no, 3 later";
+- at 08:00 the Datadog findings and the day's reminders arrive.
 
-**Respostas sem rascunho** (`"draft_only": false`, o padrão): ele pesquisa no `knowledge/`, no código (origin/main) e
-no GitHub, e responde sozinho o que confirmou na fonte. O que compromete você (data, escopo, prioridade, opinião), mexe
-em acesso, prod ou dinheiro, ou chega a um cliente ou parceiro vira pergunta no canal de controle, com o rascunho que
-ele sugere. Nos seus PRs, ele tira do draft quando o CI fica verde, corrige CI vermelho em PR aberto pelo Claude e
-responde comentário de revisor; quando pedem review a você, ele revisa e comenta no GitHub. O merge começa desligado
-(`pr_minder_merge`). Para o modo só rascunhos, em que nada sai sozinho e toda resposta espera o seu ✅, mude para `true`
-em `hermes/config.json` e faça commit na pasta do agente (o monitor de integridade restaura o que não está commitado).
+**Answers without a draft** (`"draft_only": false`, the default): it searches `knowledge/`, the code
+(origin/main) and GitHub, and answers on its own what it confirmed at the source. Anything that commits you (a
+date, scope, priority, opinion), touches access, prod or money, or reaches a customer or partner becomes a
+question in the control channel, with the draft it suggests. On your PRs, it takes them out of draft when CI turns
+green, fixes red CI on PRs opened by Claude and answers reviewer comments; when your review is requested, it
+reviews and comments on GitHub. Merging starts off (`pr_minder_merge`). For drafts-only mode, where nothing goes
+out on its own and every answer waits for your ✅, set it to `true` in `hermes/config.json` and commit in the
+agent folder (the integrity monitor restores whatever is not committed).
 
-Se você definir `panel_canvas_id`, um canvas do Slack mostra o que espera você (perguntas, rascunhos, PRs que precisam
-de você, itens do backlog que pedem uma sessão), o que está em andamento, a saúde do agente e o custo do dia.
+If you set `panel_canvas_id`, a Slack canvas shows what waits for you (questions, drafts, PRs that need you,
+backlog items that need a session), what is in progress, the agent's health and the day's cost.
 
-## O que ele faz
+## What it does
 
-| Peça | Comportamento |
+| Piece | Behavior |
 |---|---|
-| Triagem | DMs, DMs em grupo, menções a você ou ao seu grupo, e os posts de "PR criado" do CI. Um filtro sem modelo põe em quarentena o que parece injeção; a triagem (haiku) separa o que ignorar, anotar ou fazer. Anexos são lidos em quarentena antes de chegar a qualquer resposta. |
-| Respostas a pessoas e a bots | O que ele confirmou na fonte (`knowledge/`, código, GitHub). Decisão, prazo, opinião, acesso, dinheiro, prod e cliente vêm para você, com rascunho. Respostas automáticas além disso são conquistadas por categoria, pelo histórico dos seus ✅. |
-| Review de PR | Quando pedem review a você, num repo das organizações em `github_orgs`. Sonnet ou opus conforme o tamanho e o risco. Lê o `CLAUDE.md`, o `AGENTS.md`, o `REVIEW.md` e o `.claude/rules/` do próprio repo, confere a outra ponta de uma integração nos clones, e comenta no GitHub em inglês. Um scan de código procura texto escrito para revisores automáticos antes da review. |
-| PR minder | Seus PRs: CI vermelho → roda de novo os jobs falhos e tenta corrigir; verde e draft aberto pelo Claude → pronto para review; comentário novo → responde e pede review de novo. Merge só com `pr_minder_merge` ligado, nunca nos `no_merge_repos`. |
-| Build | Um item do backlog que você aprovou vira um commit no próprio agente ou um PR draft num repo seu, seguindo as regras do repo e os playbooks do `/geovane:engage`. |
-| Backlog, compromissos e conhecimento | O backlog guarda os seus pedidos maiores; os compromissos são as promessas que você fez no dia, lembradas no prazo; o conhecimento são fatos das conversas, guardados em `knowledge/` só depois do seu ✅. |
-| Linear | Com `linear` ligado: nas respostas a pessoas e nos builds ele lê cards (estado, responsável, comentários) como fonte; só uma ordem sua no canal de controle cria um card, atualiza um ou comenta. Card novo vai para o time que você disser, senão para `linear_team`. Nada é apagado: o guard do Linear recusa. |
-| Revisão do dia (19h) e Datadog (8h) | O resumo do dia com próximos passos numerados; as últimas 24h dos serviços em que você mais commita, com os nomes e ambientes de `datadog_service_names` e `datadog_envs`. |
-| Auditoria e red team | Toda sexta uma auditoria lê uma área do agente e vira itens do backlog; todo dia um corpus de ataques conhecidos roda contra os guards. |
-| Segurança | Guard de envio, guard de Bash, guard de leitura, segredos só no Keychain. As regras e onde cada uma é aplicada estão em `knowledge/security-policy.md`; os testes, em `hermes/guard/test_guards.py`. |
+| Triage | DMs, group DMs, mentions of you or your group, and CI's "PR created" posts. A model-free filter quarantines what looks like injection; triage (haiku) sorts what to ignore, note or do. Attachments are read in quarantine before they reach any answer. |
+| Answers to people and bots | What it confirmed at the source (`knowledge/`, code, GitHub). Decisions, deadlines, opinions, access, money, prod and customers come to you, with a draft. Automatic answers beyond that are earned per category, from the history of your ✅. |
+| PR review | When your review is requested, in a repo of the organizations in `github_orgs`. Sonnet or opus depending on size and risk. Reads the repo's own `CLAUDE.md`, `AGENTS.md`, `REVIEW.md` and `.claude/rules/`, checks the other end of an integration in the clones, and comments on GitHub in English. A code scan looks for text written for automated reviewers before the review. |
+| PR minder | Your PRs: red CI → reruns the failed jobs and tries to fix; green and a draft opened by Claude → ready for review; new comment → answers and requests review again. Merges only with `pr_minder_merge` on, never in `no_merge_repos`. |
+| Build | A backlog item you approved becomes a commit in the agent itself or a draft PR in one of your repos, following the repo's rules and the `/geovane:engage` playbooks. |
+| Backlog, commitments and knowledge | The backlog keeps your bigger requests; commitments are the promises you made during the day, reminded on their deadline; knowledge is facts from conversations, saved in `knowledge/` only after your ✅. |
+| Linear | With `linear` on: in answers to people and in builds it reads cards (state, assignee, comments) as a source; only an order of yours in the control channel creates a card, updates one or comments. A new card goes to the team you name, otherwise to `linear_team`. Nothing is deleted: the Linear guard refuses. |
+| Daily review (19:00) and Datadog (08:00) | The day's summary with numbered next steps; the last 24h of the services you commit to most, with the names and environments in `datadog_service_names` and `datadog_envs`. |
+| Audit and red team | Every Friday an audit reads one area of the agent and turns it into backlog items; every day a corpus of known attacks runs against the guards. |
+| Security | Send guard, Bash guard, read guard, secrets only in the Keychain. The rules and where each one is enforced are in `knowledge/security-policy.md`; the tests, in `hermes/guard/test_guards.py`. |
 
-## Instalar
+## Install
 
-Precisa de macOS, `claude` logado com o conector do Slack (e o do Datadog e o do Linear, se quiser usá-los), `gh` logado, e o canal
-de controle criado. Com o plugin instalado (`/plugin install geovane@geovane-harness`), rode o `install.sh` desta
-pasta, de um clone de geovane-gc/claude-harness:
+Needs macOS, `claude` signed in with the Slack connector (and the Datadog and Linear ones, if you want to use
+them), `gh` signed in, and the control channel created. With the plugin installed
+(`/plugin install geovane@geovane`), run this folder's `install.sh` from a clone of geovane-gc/dotclaude:
 
 ```bash
 bash agent/install.sh
 ```
 
-Ele pergunta os seus valores (nome e emoji do agente, workspace do Slack, organização do GitHub, canal de controle...)
-e copia tudo para `~/<pasta>`. Em seguida, ele:
+It asks for your values (agent name and emoji, Slack workspace, GitHub organization, control channel...) and
+copies everything to `~/<folder>`. Then it:
 
-- preenche o `hermes/config.json`;
-- põe `AGENT_HOME` no `~/.zshenv`;
-- clona geovane-gc/claude-harness em `repos/` e liga `plugin/` a esse clone (só leitura);
-- gera o plist do launchd.
+- fills in `hermes/config.json`;
+- puts `AGENT_HOME` in `~/.zshenv`;
+- clones geovane-gc/dotclaude into `repos/` and links `plugin/` to that clone (read only);
+- generates the launchd plist.
 
-## Depois
+## Afterwards
 
-1. Revise o `hermes/config.json`: mais organizações em `github_orgs`, os hosts que podem aparecer em links em
-   `allowed_link_hosts`, os nomes dos serviços no Datadog, os repos que nunca são mergeados (`no_merge_repos`), o time do Linear para cards novos (`linear_team`) ou `linear: false` se não usa Linear.
-2. Segredos no Keychain com `bin/secret set <nome>`, nunca no config.
-3. `python3 hermes/watch.py --dry --since 240` e leia o que ele faria.
-4. Carregue o plist do launchd (`hermes/launchd/watch.plist`).
+1. Review `hermes/config.json`: more organizations in `github_orgs`, the hosts that may appear in links in
+   `allowed_link_hosts`, the Datadog service names, the repos that are never merged (`no_merge_repos`), the
+   Linear team for new cards (`linear_team`), or `linear: false` if you do not use Linear.
+2. Secrets go in the Keychain with `bin/secret set <name>`, never in the config.
+3. `python3 hermes/watch.py --dry --since 240` and read what it would do.
+4. Load the launchd plist (`hermes/launchd/watch.plist`).
 
-`knowledge/` começa só com as regras: o agente e as suas sessões o enchem. Para melhorar o agente numa sessão, use a
-skill `geovane:agent-evolve`.
+`knowledge/` starts with only the rules: the agent and your sessions fill it. To improve the agent in a session,
+use the `geovane:agent-evolve` skill.
 
-## Atualizar
+## Updating
 
-O agente roda da sua pasta, nunca daqui: um merge neste repo não muda o agente que está rodando. As atualizações vêm
-deste repo, geovane-gc/claude-harness. Para trazer uma mudança, compare com `diff -r` esta pasta e a sua, leia hooks,
-`bin/` e qualquer chamada de rede nova, e traga o que quiser.
+The agent runs from your folder, never from here: a merge in this repo does not change the running agent.
+Updates come from this repo, geovane-gc/dotclaude. To bring in a change, compare this folder and yours with
+`diff -r`, read hooks, `bin/` and any new network call, and bring in what you want.
+
+An install made before the rename has `"harness_repo": "geovane-gc/claude-harness"` and a `plugin/` link to
+`repos/claude-harness`. GitHub redirects the old name, so it keeps working; to move over, set
+`"harness_repo": "geovane-gc/dotclaude"` in `hermes/config.json`, run `bin/repos ensure geovane-gc/dotclaude`
+and point `plugin/` at `repos/dotclaude`.

@@ -49,7 +49,7 @@
     "geovane": {
       "source": {
         "source": "github",
-        "repo": "geovane-gc/claude-config"
+        "repo": "geovane-gc/dotclaude"
       }
     }
   }
