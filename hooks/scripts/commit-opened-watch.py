@@ -14,7 +14,7 @@ import sys
 
 # The plugin's folder: this file sits in its hooks/scripts/.
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
-WATCH = os.path.join(ROOT, 'skills', 'engine', 'engage', 'scripts', 'watch-pr.sh')
+WATCH = os.path.join(ROOT, 'skills', 'engage', 'scripts', 'watch-pr.sh')
 OPENED = re.compile(r'\bopened\s+(https://github\.com/[\w.-]+/[\w.-]+/pull/\d+)')
 
 
@@ -41,9 +41,9 @@ def main():
     print(json.dumps({'hookSpecificOutput': {
         'hookEventName': 'PostToolUse',
         'additionalContext': (
-            f'The commit skill opened {len(urls)} pull request(s). Start the PR babysit playbook on each now, '
+            f'The commit skill opened {len(urls)} pull request(s). Start the Babysit playbook of the engage skill (drive mode) on each now, '
             f'before any other step and without asking: run {calls}, each with Bash run_in_background '
-            '(PR babysit step 2), then go on with the run; each verdict wakes you. Read no pull request state '
+            '(Babysit step 2), then go on with the run; each verdict wakes you. Read no pull request state '
             "yourself (`gh pr view`, `gh pr checks`): take each one's number, branch and base from the commit "
             "skill's answer, and its state from the verdict."
         ),

@@ -6,6 +6,8 @@
 - every JSON file parses
 - every skills/<name>/SKILL.md has frontmatter with `name` (equal to its folder) and `description`
 - every shell script passes `bash -n`, every Python file compiles
+- every os.path.join(ROOT, '<literal>', ...) path in hooks/scripts exists
+- every principle-* skill is indexed in skills/engage/SKILL.md and skills/engage/references/principles.md
 Prints one FAIL line per problem and exits 1 when there is any.
 """
 import json
@@ -83,6 +85,26 @@ for f in files:
             compile(text, f, "exec")
         except SyntaxError as e:
             problems.append(f"{f}: does not compile: {e}")
+
+JOIN = re.compile(r"os\.path\.join\(ROOT((?:,\s*'[^']+')+)\)")
+for f in files:
+    if f.startswith("hooks/scripts/") and f.endswith(".py"):
+        for m in JOIN.finditer(open(os.path.join(ROOT, f), encoding="utf-8").read()):
+            parts = re.findall(r"'([^']+)'", m.group(1))
+            if not os.path.exists(os.path.join(ROOT, *parts)):
+                problems.append(f"{f}: {'/'.join(parts)} does not exist")
+
+principles = sorted({f.split("/")[1] for f in files if re.fullmatch(r"skills/principle-[^/]+/SKILL\.md", f)})
+engage = open(os.path.join(ROOT, "skills/engage/SKILL.md"), encoding="utf-8").read()
+index = open(os.path.join(ROOT, "skills/engage/references/principles.md"), encoding="utf-8").read()
+for name in principles:
+    short = name[len("principle-"):]
+    if f"**{short}**" not in index:
+        problems.append(f"skills/engage/references/principles.md: no line for {name}")
+    if f"../{name}/SKILL.md" not in engage and not re.search(
+        r"\*\*" + r"[^*]*".join(re.escape(w) for w in short.split("-")) + r"[^*]*\*\*", engage, re.I
+    ):
+        problems.append(f"skills/engage/SKILL.md: Principles section does not name {name}")
 
 for p in problems:
     print(f"FAIL {p}")

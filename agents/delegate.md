@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Delegate for any job a run hands off. Spawn it instead of general-purpose; the call names its model and effort.
+description: Delegate for any job a run hands off, and the agent pstack's skills call poteto-agent. Spawn it instead of general-purpose; the call names its model and effort.
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, WebSearch, Agent, SendMessage, Skill
 ---
 

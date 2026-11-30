@@ -10,6 +10,7 @@ Each line names a principle, when it applies and what it says. The full text is 
 - **cost-aware**: Apply before every tool call and every request to an agent. Everything costs tokens: each turn re-sends the whole context and each request is worked out in full, so do the job in few turns and ask for what the next decision needs.
 - **encode-lessons-in-structure**: Apply when a correction or an instruction you write could be enforced by a check. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.
 - **exhaust-the-design-space**: Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing.
+- **experience-first**: Apply when making product, UX, or feature-scope tradeoffs. Choose user delight over implementation convenience; ship fewer polished features over more rough ones.
 - **explain-the-number**: Apply before you trust, report, or act on a number you measured: a count, a status code, a test total, or an eval result. Rule out that it measured something other than the work you think.
 - **fix-root-causes**: Apply when debugging. Trace each symptom to its root cause and fix it there; reproduce first, ask why until you reach it, resist nil-check guards that silence crashes.
 - **follow-the-existing-pattern**: Apply before naming, placing or shaping anything new in code. Find the nearest existing analogue and copy its pattern instead of inventing a variant.

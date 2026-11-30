@@ -29,7 +29,7 @@ A. **{{AGENT_NAME}} itself** (hermes/, bin/, knowledge/, CONVENTIONS.md): follow
    needs one of them, prepare a protected patch (section below) instead of stopping.
 B. **A repo of the GitHub orgs in config**: the repo's own CLAUDE.md, AGENTS.md, REVIEW.md and `.claude/rules/` first
    (they name how the repo proves a change and which other repos change with it), and the matching playbook in
-   ~/{{HOME_DIR_NAME}}/plugin/skills/engage/references/playbooks/ (bug-fix, feature, refactoring) for the order
+   ~/{{HOME_DIR_NAME}}/plugin/skills/engage/playbooks/ (bug-fix, feature, refactoring) for the order
    of the steps. Nothing that acts on a live environment: a change that needs a rollout stops at the PR, with the
    rollout in its body.
    1. `git -C ~/{{HOME_DIR_NAME}}/repos/<repo> fetch -q origin`, then
