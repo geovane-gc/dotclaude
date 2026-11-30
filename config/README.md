@@ -13,14 +13,12 @@ deliberately excluded: everything in `config/` is ignored unless that file re-in
 
 | Path | What it is |
 | --- | --- |
-| `settings.json` | Global Claude Code settings (sanitized — machine/org-specific `autoMode` context removed). Enables the `statusline@geovane` plugin from this repo's marketplace |
-| `statusline.sh` | Legacy `statusLine` script (branch · model · context bar · 5h/7d usage), superseded by the `statusline@geovane` plugin |
+| `settings.json` | Global Claude Code settings (sanitized — machine/org-specific `autoMode` context removed). Enables the `geovane` marketplace and my private `statusline` plugin (not in this repo) |
+| `statusline.sh` | Legacy `statusLine` script (branch · model · context bar · 5h/7d usage), superseded by a private statusline plugin |
 | `CLAUDE.md` / `RTK.md` | Global instruction files |
 | `agents/code-simplifier.md` | Custom subagent: post-hoc code simplification pass |
 | `skills/smart-commit/` | Group changes into conventional commits, push, optionally open a PR |
 | `skills/linear-notion-sync/` | One-way sync of Linear issues into a Notion database |
-
-The status line plugin lives at the repo root, in `plugins/statusline/`.
 
 ## Install
 
@@ -39,16 +37,8 @@ cp -R  ~/dotclaude/config/skills/*        ~/.claude/skills/
 chmod +x ~/.claude/statusline.sh
 ```
 
-### Status line plugin
-
-The repo is a plugin marketplace (`geovane`). In any profile:
-
-```sh
-claude plugin marketplace add geovane-gc/dotclaude
-claude plugin install statusline@geovane --scope user
-```
-
-`settings.json` already lists the marketplace under `extraKnownMarketplaces` and enables `statusline@geovane`.
+`settings.json` also enables a private statusline plugin from a marketplace that is not public; drop the
+`geovane-statusline` entries from `enabledPlugins` and `extraKnownMarketplaces` if you copy it.
 
 `statusline.sh` needs [`jq`](https://jqlang.org/). The 5h/7d usage segment only renders
 for Claude.ai Pro/Max accounts, after the first API response of a session.

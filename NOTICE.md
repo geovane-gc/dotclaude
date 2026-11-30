@@ -16,4 +16,4 @@ The skills `architect`, `how`, `recall`, `reflect`, `catchup` and `what` started
 
 Everything else (the hooks, the agents `engineer`, `judge*`, `cleaner` and `delegate`, the skills `commit`, `trail`,
 `spec`, `setup`, `agent-evolve`, the Discovery, PR review, Merge and deploy and Harness change playbooks, `agent/`,
-`config/` and `plugins/statusline/`) is this repo's own.
+and `config/`) is this repo's own.

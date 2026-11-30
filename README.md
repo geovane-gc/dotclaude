@@ -1,12 +1,11 @@
 # dotclaude
 
-Geovane's [Claude Code](https://code.claude.com) setup in one repo. It is a plugin marketplace (`geovane`) with two
-plugins, plus curated `~/.claude` dotfiles and a Slack agent.
+Geovane's [Claude Code](https://code.claude.com) setup in one repo. It is a plugin marketplace (`geovane`) with the
+harness plugin, plus curated `~/.claude` dotfiles and a Slack agent.
 
 | Path | What it is |
 |---|---|
 | `./` (plugin `geovane`) | The harness: `/geovane:engage` and its 26 playbooks, 32 principles, the situational skills, agents and hooks. Built on [pstack](https://github.com/cursor/plugins/tree/main/pstack). |
-| `plugins/statusline/` (plugin `statusline`) | A status line mod: git state, PR, signed-in account, model and effort, context and usage-limit bars, the running turn and active agents. |
 | `config/` | Curated, non-sensitive dotfiles from `~/.claude`: `settings.json`, `CLAUDE.md`, `RTK.md`, `statusline.sh`, an agent and two skills. |
 | `agent/` | Hermes, a Slack agent that works on Slack for its owner. |
 | `docs/` | The guide (from pstack) and the Claude Code adapter for the Cursor names pstack's skills use. |
@@ -19,13 +18,11 @@ redirects the old URLs.
 ```
 /plugin marketplace add geovane-gc/dotclaude
 /plugin install geovane@geovane
-/plugin install statusline@geovane
 /geovane:setup
 /geovane:setup-models
 ```
 
-The repo is private: if the short form fails, add it with the SSH URL
-(`/plugin marketplace add git@github.com:geovane-gc/dotclaude.git`). Claude Code leaves auto-update off for
+Claude Code leaves auto-update off for
 third-party marketplaces: run `/plugin marketplace update geovane` to pull a change, or turn auto-update on in the
 `/plugin` marketplaces tab.
 
@@ -126,11 +123,6 @@ Each hook acts only inside the plugin's agents (`geovane:*`), except `commit-ope
 - `agent-spawn-check`: refuses at spawn time what would fail inside the agent.
 - `agent-wait`: after a background spawn, the caller waits for the answer.
 - `commit-opened-watch`: when `/geovane:commit` opens a PR, the session starts babysitting it.
-
-## The statusline plugin
-
-`plugins/statusline` draws a status line under the prompt. Install it with `/plugin install statusline@geovane`;
-`config/settings.json` already enables `statusline@geovane`.
 
 ## Dotfiles (`config/`)
 

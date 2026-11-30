@@ -24,7 +24,7 @@
   },
   "enabledPlugins": {
     "stripe@claude-plugins-official": true,
-    "statusline@geovane": true
+    "statusline@geovane-statusline": true
   },
   "effortLevel": "high",
   "tui": "fullscreen",
@@ -50,6 +50,12 @@
       "source": {
         "source": "github",
         "repo": "geovane-gc/dotclaude"
+      }
+    },
+    "geovane-statusline": {
+      "source": {
+        "source": "github",
+        "repo": "geovane-gc/claude-statusline"
       }
     }
   }
