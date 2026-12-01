@@ -112,7 +112,7 @@ gives its name. `references/principles.md` holds the same index, one line each, 
 **Verification**
 
 - **Prove It Works.** After a task, before declaring done. Verify against the real artifact, not a proxy or "it
-  compiles".
+  compiles". When stateful behavior warrants a wider check, read [how to choose verification depth](../create-verification-skill/SKILL.md#choose-the-verification-depth).
 - **Fix Root Causes.** Debugging. Trace each symptom back to the first place the system went wrong and fix it there. A
   guard is a fix only when the state it handles is legitimate.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps,

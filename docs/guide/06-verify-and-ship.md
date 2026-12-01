@@ -95,7 +95,9 @@ Apps change, and feature maps go out of date. Run this at least once a day, idea
 
 ## Prove a property with a formal verification skill
 
-A verification skill proves the paths you drive. Some bugs live on paths nobody drives: two retries that overlap, a lock that expires mid-write, a state change that arrives out of order. Tests rarely reach those cases. For code where such a bug is costly, run:
+Example-based tests check the paths you name. When action order leaves too many paths to name, [choose a verification approach](../../skills/create-verification-skill/SKILL.md#choose-the-verification-depth). For an opted-in browser or terminal UI, [Bombadil](../../skills/create-verification-skill/references/bombadil.md) can sample action sequences and report invariant violations.
+
+For claims that must hold across all cases in a stated model or input scope, run:
 
 ```text
 /create-formal-verification-skill
@@ -107,7 +109,7 @@ A verification skill proves the paths you drive. Some bugs live on paths nobody 
 /create-formal-verification-skill the job lease and retry logic. a job must never run twice at once.
 ```
 
-The question picks the tool. Whether events can happen in a bad order suits a model checker over a small model of the design, and TLA+ is the default for that in any language. Whether the code behaves for every input suits a verifier that runs on the code. If no verifier runs on your language, the agent says so and tests the real code with generated inputs, not a hand-written model of the function. A property that must hold at every size can need a proof. The agent tells you which tool it chose and why.
+The question picks the tool. Whether events can happen in a bad order suits a model checker over a small model of the design, and TLA+ is the default for that in any language. Whether the code behaves for every input suits a verifier that runs on the code. If a verifier is unavailable, the agent reports what remains unproved and considers a generative check against the real code. A property that must hold at every size can need a proof. The agent tells you which tool it chose and why.
 
 It verifies one property and shows that property failing on a broken variant of the code, because a check you've never seen fail proves nothing. When the current code already breaks the property, you get the counterexample as a short sequence of steps in your code's terms. The property stays as stated, so the finding stays a finding. Product code doesn't change unless you ask.
 
