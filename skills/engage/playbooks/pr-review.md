@@ -3,6 +3,7 @@ pull request on GitHub for bugs: this review looks at what it cannot see.
 
 1. Run step 1 of the **Babysit** playbook, then check the worktree's HEAD against the pull
    request's head commit. When they differ, fetch and check that commit out in the worktree.
+   Use [Prove It Works](../../principle-prove-it-works/SKILL.md) to identify project requirements and evidence for this revision.
 2. Spawn a `geovane:delegate` on opus at high effort with the worktree, the pull
    request's URL, the task it names and the reviews already on it. Brief it to weigh each
    finding by the repo's `REVIEW.md` (when the repo has none: 🔴 Important, 🟡 Nit,
@@ -19,6 +20,8 @@ pull request on GitHub for bugs: this review looks at what it cannot see.
    - The task: what the diff does against what its task asked, and what it does beyond it.
      What it does beyond the card is a finding (`principle-keep-to-the-card`).
    - Companions: whether an infrastructure, deploy config or library change must ship first.
+   - Production readiness, when the change can affect operations: assess the material failure modes and recovery
+     using Prove It Works. Return the evidence for each concern and which deployment or runtime checks are outstanding.
 
    It leaves out what a review already on the pull request says. It returns the pieces it
    compared, each with its sibling, and each finding with the path and the line of the diff it
@@ -34,7 +37,7 @@ the ones that would break something first; what stays unverified.
 After the reply, write the review to a file as `post-review.py` reads it and run
 `../scripts/post-review.py <pr url> <file>` only in these cases:
 - Someone else's pull request, with no finding left after step 3 and no open question:
-  `APPROVE`, without asking.
+  `APPROVE`, without asking, once the required checks for this review are evidenced as passed.
 - Any other case: on the user's word. It is a comment unless the user asked to request changes
   or to approve.
 

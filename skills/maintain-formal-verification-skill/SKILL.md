@@ -25,6 +25,8 @@ A check can be both updated and bug: the update makes the verification describe 
 
 Edit only the verification: models, harnesses, property files, and the verify skill itself. Never edit product code during a run, unless the user asks you to. When a property fails on the current code, do not weaken the property or the model to make it pass. Report the failure.
 
+Edit the verify skill or any other Markdown only when the user explicitly requests and authorizes those files. For a read-only audit, check the existing model and report drift and proposed changes in conversation. A stale model result cannot verify the current implementation.
+
 ## Pass
 
 1. **Find the checks.** A verify skill has no fixed name, so find it by what it does: a project skill that runs a model checker, a prover, or another verifier against named code. Read each one you find, or the one the user named. For each check, collect the property, the code it covers, the bounds and assumptions, the command that runs it, and the commit where it was last confirmed to describe the code. If no verify skill exists, stop and point at `/create-formal-verification-skill`. If the skill does not record a sync commit, use the last commit that changed the verification files, and say that you did.

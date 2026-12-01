@@ -15,6 +15,7 @@ Every guard is code to read, test and keep. It earns its place by the failure it
 - **Money gets the full weight.** Funds moved wrongly or twice, a widened permission, a lost message:
   these get the mechanism and the test (see `principle-record-before-side-effect`). A log line, a
   display string, an admin convenience does not.
+- **Size the proof.** Start with mandatory project checks. For the behavior being changed, weigh business criticality, complexity, regression and architectural impact, public contracts and consumers, security, persistent data, concurrency, performance, external dependencies, deployment and reversibility. Pick the cheapest evidence that could expose each material failure. A small local fix usually needs a focused regression check alongside the mandatory checks. A change that can break consumers, lose data, move money twice or fail during rollout may need compatibility, invariant, integration or recovery evidence. Escalate when the consequences or uncertainty warrant it.
 - **No one-line helpers.** A function that wraps one call, used once, is a name for the reader to
   chase. Inline it.
 - **Trust the types.** A null check the type rules out, or a validation the boundary already ran,
