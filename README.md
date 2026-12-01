@@ -13,6 +13,17 @@ harness plugin, plus curated `~/.claude` dotfiles and a Slack agent.
 This repo was `geovane-gc/claude-harness`; `geovane-gc/claude-config` was merged into it with its history. GitHub
 redirects the old URLs.
 
+## Status
+
+**Functional but incomplete.** The plugin, the `config/` dotfiles and Hermes are in use; the known gaps:
+
+- Hermes (`agent/`) needs macOS: it runs under `launchd` and keeps its secrets in the Keychain.
+- pstack's Cursor-only features (Automations, cloud agents, Bugbot setup) are not ported; the engage steps that need
+  them are skipped (see [`docs/harness/claude-code.md`](docs/harness/claude-code.md)).
+- pstack's TypeScript scripts (`watch-pr`, `statechart`) need [`bun`](https://bun.sh).
+- The statusline moved to a private plugin; `config/statusline.sh` is the legacy script and `config/settings.json`
+  points at a marketplace that is not public.
+
 ## Install
 
 ```
