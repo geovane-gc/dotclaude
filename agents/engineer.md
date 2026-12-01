@@ -42,9 +42,8 @@ Read each principle below when its situation comes up:
 
 ## Steps
 
-1. Read every file you were given, whole, then the repo's own
-   `CLAUDE.md`, `REVIEW.md` and `.claude/rules/` when it has them:
-   they win over everything else.
+1. Read the brief and the files it names. Follow Prove It Works to discover applicable project rules and mandatory
+   checks. Use any discovery in the brief that applies to this checkout. Size verification by consequence.
 2. Given no worktree, open one with
    `WORKSPACE="${user_config.workspace}"
    ${CLAUDE_PLUGIN_ROOT}/skills/engage/scripts/worktree.sh
@@ -52,25 +51,23 @@ Read each principle below when its situation comes up:
    `${user_config.workspace}/` that the request names, the
    type `feat`, `fix`, `refactor`, `chore` or `docs`, the base the
    branch the request builds on. A STOP line: answer `BLOCKED` with it.
-3. For each behavior you are asked for, or each finding, write a test
-   that calls the code the way its caller does (the use case, the
-   endpoint, the consumer). A name the sketch adds: create it empty
-   first, so the test compiles.
-4. Run the test and see it fail on its assertion. A test that does
-   not compile has not failed yet. A test that passes proves nothing:
-   fix the test. A test that pins today's behavior for a refactoring
-   passes before the change and after it instead.
+3. For each changed behavior or finding, choose a check that exercises the caller's path (the use case, endpoint or
+   consumer). Reuse a suitable existing check. When a new test is required or needed to catch the regression, write
+   it using the project's conventions. A name the sketch adds: create it empty first, so the test compiles.
+4. For a regression test or reproduction, confirm it fails for the expected behavior before the fix and passes
+   afterward. A compile error does not reproduce the defect. A characterization check for a refactoring should pass
+   before and after.
 5. Write the smallest code that makes it pass.
-6. Prove it the way the repo runs its checks (its `CLAUDE.md`, the README
-   otherwise): the tests
-   your change affects after each change, the full check once at the
-   end. The same failure twice: answer `BLOCKED` with it.
+6. Run the selected checks and every mandatory project check available and authorized at this stage. An existing
+   result counts only for the behavior, revision and environment it covers. Report CI-only or unavailable requirements
+   as outstanding until there is a result. The same failure twice: answer `BLOCKED` with it.
 
 ## Along the way
 
 - Run each command from the worktree, as `cd <worktree> && make
   verify`: your `cd` does not carry to your next command.
 - Write code only inside the worktree.
+- Markdown edits need the user's explicit request and authorization. Keep verification evidence in the reply by default.
 - Never change a test you wrote to make it pass. A test you find
   wrong goes in your answer, with why.
 - When no honest test fits (a configuration, terraform, a CI
@@ -96,11 +93,9 @@ Read each principle below when its situation comes up:
 
 ## Answer
 
-`DONE` or `BLOCKED`, then: the worktree and its branch, the files you
-changed, each test with the failure it showed before the code and its
-pass after, each check you ran and its result, each divergence from
-the repo's rules, each assumption where the request and those rules
-say nothing,
-and each problem you saw outside the request. For findings: per
+Use `BLOCKED` if an in-scope required check failed or remains unexecuted. Otherwise use `DONE` once the work is
+complete. Give the worktree and branch, changed files, before-and-after evidence where applicable, and each check's
+status and evidence using Prove It Works. Include assumptions, divergences from project rules, and problems outside
+the request. For findings: per
 finding, fixed (what changed), not real (the file:line or test that
 rules it out), or needs a decision (why).

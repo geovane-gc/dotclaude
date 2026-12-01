@@ -1,6 +1,6 @@
 ---
 name: create-formal-verification-skill
-description: "Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. Use for /create-formal-verification-skill, \"model-check this race\", \"prove this invariant\", or when concurrency, retries, state machines, parsers, or unsafe code need more than tests."
+description: "Choose and run formal checks for consequential properties that tests rarely reach. Use for /create-formal-verification-skill, to model-check an interleaving, or to prove an invariant. Author a project-local skill only when explicitly requested and authorized."
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names this skill inherits from pstack to Claude Code.
 
-A test checks the cases that someone thought to write. Formal verification checks every case in a stated scope: every order of steps in a model, every input up to a bound, or every input. This skill finds the part of the repo where that matters most, verifies one property of it, and leaves a project-local skill that lets the next agent check a change against that property. Write that skill for an agent who reads it cold, mid-change, and has never seen your work. The user must be able to trust the result and act on it without learning the verification language.
+A test checks particular cases. Formal verification checks every case in a stated scope, such as every order of steps in a model, every input up to a bound, or every input. This skill helps choose and verify a consequential property. Report the scope and result in conversation. Before writing a project-local skill, obtain the user's explicit request and authorization for the Markdown files involved.
 
 ## Choose the target from the code
 
@@ -18,7 +18,7 @@ A good target is a promise the code makes, where a break harms users and tests r
 
 ## Let the question choose the tool
 
-Pick the tool that answers the question at the lowest cost: a model checker, a proof assistant, an SMT-backed verifier, or another tool. Whether events can happen in a bad order usually suits a model checker over a small model of the design, and TLA+ is the default for that in any language. Whether the code itself behaves for every input, as with memory safety, overflow, or a data-structure invariant, usually suits a verifier that runs on the code. If no verifier runs on this language, say what remains unproved. Follow the [generative testing guidance](../create-verification-skill/SKILL.md#choose-the-verification-depth) to decide whether to test the real code. Document any such check in the project's runtime verification skill. A property that must hold at every size, where a bound is not enough, can need a proof. Prefer a tool that the repo's developers can install and run, and tell the user why you chose it.
+Start with any verifier the project already uses. Pick the least costly tool that answers the question. A model checker can explore event interleavings in a small design model. A verifier that runs on the code can check input properties such as overflow or data-structure invariants. A property that must hold at every size can need a proof. Follow the [verification depth guidance](../create-verification-skill/SKILL.md#choose-the-verification-depth) to decide whether generative tests would add evidence on the actual code. When the right tool is unavailable, report the unproved property and what would be needed to check it. Obtain authorization before introducing new verification tooling.
 
 ## What makes it good
 
@@ -32,6 +32,8 @@ Pick the tool that answers the question at the lowest cost: a model checker, a p
 
 ## Generate the verify skill
 
+Run this section and the generated-skill check only when the user explicitly requested and authorized the files. Otherwise hand off the evidence from the check you actually ran.
+
 Write a project-local skill with frontmatter that names the area and says when to use it. Without frontmatter, the skill never registers. From the skill alone, the next agent must be able to tell whether a change touches the verified code, run the check, tell a real bug from a modeling error, and update the verification when a change is intended. Put the coverage record and the sync commit in the skill, and tell the next agent to move the sync commit forward only after it confirms that the verification describes the code at the new commit. Use this repo's real commands, paths, and nouns, and leave no placeholders.
 
 If the check is a TLA+ model, tell the next agent to read every result with the [`/statechart`](../statechart/SKILL.md) skill. It shows each invariant violation the checker finds as its shortest path in plain words. When the check passes, `/statechart` draws a chart of how the system moves between states. Refer to `/statechart` by name. Its commands, options, and file paths change between releases and machines, so copy none of them into the generated skill or its scripts.
@@ -42,4 +44,4 @@ Follow the generated skill once, as the next agent would, on a scratch change th
 
 ## Hand off
 
-Tell the user what you verified, which tool you used and why, the bounds, what the check found in plain words, how to run it, and what it does not cover. Suggest a second target only if you found a close one. Point the user at `/maintain-formal-verification-skill` for bringing the verification back in line after changes that did not recheck it.
+Report results using [Prove It Works](../principle-prove-it-works/SKILL.md#report-observed-results). Include the tool, bounds, model assumptions, and coverage gaps. If you generated a skill, point to `/maintain-formal-verification-skill` for keeping it in sync.

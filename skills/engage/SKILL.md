@@ -26,6 +26,12 @@ Before anything else, in one message, load `TaskCreate` and `TaskUpdate` with `T
 
 ## Non-negotiables
 
+Create or edit Markdown files only when the user explicitly requests and authorizes those edits. This applies to
+delegates and tool side effects, including run notes, design files, documentation, skills and verification reports.
+Carry the boundary in worker briefs. Without authorization, keep plans, briefs and evidence in the conversation,
+use inline inputs where supported, and skip artifact-only steps. If a tool requires an unauthorized write, use a
+read-only path or report the limitation. Ask for the exact files only when their edit is essential to the task.
+
 The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the
 specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
 
@@ -44,7 +50,8 @@ The remaining triggers live only here:
   agent or a doc of the harness → the `geovane:cleaner` agent.
 - Commit, push, PR → the **commit** skill. Before commit → the `code-simplifier` agent, per the adapter. Before review
   → **no-comments**.
-- Shipping a service, UI or CLI → drive it on the real surface, per `references/e2e-local.md` for a service.
+- A service, UI or CLI claim that needs end-to-end proof → drive the real surface with the project's verification
+  skill or the [local end-to-end reference](references/e2e-local.md).
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook. Merging and deploying
   approved work → the **Merge and deploy** playbook.
@@ -111,8 +118,8 @@ gives its name. `references/principles.md` holds the same index, one line each, 
 
 **Verification**
 
-- **Prove It Works.** After a task, before declaring done. Verify against the real artifact, not a proxy or "it
-  compiles". When stateful behavior warrants a wider check, read [how to choose verification depth](../create-verification-skill/SKILL.md#choose-the-verification-depth).
+- **Prove It Works.** Use the loaded leaf before choosing checks and before declaring done. Discover project
+  requirements, match the proof to the relevant lifecycle stage, and report what the checks actually showed.
 - **Fix Root Causes.** Debugging. Trace each symptom back to the first place the system went wrong and fix it there. A
   guard is a fix only when the state it handles is legitimate.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps,
@@ -186,18 +193,22 @@ When a reason in the request is wrong, still reach its goal, and say in the repl
 
 ## Before a code playbook
 
-Before Bug fix, Feature, Refactoring, Perf issue or Hillclimb, write the request to
+Before Bug fix, Feature, Refactoring, Perf issue or Hillclimb, if authorized to write Markdown, save the request to
 `${user_config.workspace}/.runs/<task id or subject>/task.md`, the run folder, as given. A run that starts again
-keeps the `task.md` it already has.
+keeps the `task.md` it already has. Use the request and decisions inline wherever the playbook would read that folder
+when writes are outside the request.
 
 Then, for the repo the change lands in:
 
-- Read the repo's own rules (`CLAUDE.md`, `REVIEW.md`, `.claude/rules/`), which every brief points the engineer to.
+- Follow [Prove It Works](../principle-prove-it-works/SKILL.md#discover-project-requirements) to find applicable
+  project rules and checks. Read [Size by Consequence](../principle-size-by-consequence/SKILL.md) to choose evidence
+  before implementation. Give the engineer the relevant project sources, mandatory checks, the behavior to prove and
+  any checks reserved for CI or a later stage. Reuse that discovery in review and shipping when it still applies.
 - Decide the companions: does another repo (infrastructure, deploy config, a shared library) need a change for this
   to work? Trail the answer as a `decision`, a yes included. Each companion is a change of its own, opened first and
   named under `## Depends on`.
-- When the repo has `openspec/`, the technical plan lives there: run the playbook's design steps as an OpenSpec change
-  (propose, then apply), and archive it in the same pull request.
+- When the repo requires an OpenSpec change, use its design and archive steps within the user's authorization. If an
+  essential OpenSpec file needs approval, flag the requirement and obtain authorization for that file.
 
 ## During any playbook
 
@@ -213,8 +224,8 @@ Then, for the repo the change lands in:
 **Just do it.** Use any MCP tool. Reversible work proceeds without asking: write code, commit and open pull requests
 (through the **commit** skill), reply on your own pull request, kick off evals.
 
-**Production deploys need the user's word.** Deploy to production once the user has said you may (in the request, a
-later message, or a memory or `CLAUDE.md` rule). Deploy only a version that staging already runs and that passed its
+**Production actions need the user's explicit authorization.** Follow Prove It Works for the actions that require it.
+Deploy only a version that staging already runs and that passed its
 checks in this run, unless the user said to send that change straight to production. Deploy only through the repo's
 own deploy workflow, then confirm the version running in production. A rollback deploys the previous release and
 needs the same word.
@@ -269,13 +280,15 @@ process it still runs.
 
 Every playbook ends with its **Reply**. Before writing it, inside a run that has a run folder, run
 `${CLAUDE_PLUGIN_ROOT}/skills/engage/scripts/engage-run-cost --out <run folder>/cost.md`, the run folder being the one
-that holds the run's `trail.md`, then the **reflect** skill on this run.
+that holds the run's `trail.md`, then the **reflect** skill on this run, where these files are authorized. Keep any
+recurring lesson grounded in its cause and read [Encode Lessons in Structure](../principle-encode-lessons-in-structure/SKILL.md)
+before proposing a safeguard.
 
 Write short declarative sentences with no long dash and no colon as a connector.
 
 - Start with who the work is for and what changes for them, then how.
-- Give each claim its evidence or a label (measured, inferred, or guess). A check proves a claim only at the layer it
-  ran at. Never hand the human a check you could run.
+- Report verification results and outstanding checks using [Prove It Works](../principle-prove-it-works/SKILL.md#report-observed-results).
+  Label other claims measured, inferred, or guess. Run the available, authorized checks yourself.
 - Link only what you made or read this session.
 - Take the decisions, facts, problems and skips from the trail.
 - Name each principle that shaped a decision and the choice it changed.

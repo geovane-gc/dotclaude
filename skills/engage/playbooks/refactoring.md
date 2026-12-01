@@ -12,7 +12,7 @@ If the cleanup reveals a missing feature or a real bug, split it out and ship it
    - subtract before it adds: delete dead code, collapse one-caller wrappers, drop redundant validators and orphan references (**principle-subtract-before-you-add**);
    - move in small behavior-preserving steps, each keeping the pin green, and move every caller of a changed interface in the same change, with no shim and no parallel old-and-new path (**principle-migrate-callers-then-delete-legacy-apis**);
    - check each rename in strings, docs, config and back-references.
-5. Prove behavior is unchanged on the real artifact, not "it compiles" (**principle-prove-it-works**): spawn a `geovane:delegate` (sonnet, medium) with `../references/e2e-local.md` as its prompt, the worktree and the scenario. For larger reshapes, also run an equivalence check: a script that diffs old-vs-new outputs, or a recorded baseline replayed against the new code.
+5. Use the characterization check and project gates to verify behavior on the new revision. Apply Prove It Works to any remaining material risk. Use the project's verifier or [local end-to-end proof](../references/e2e-local.md) if the pin misses a consequential caller path. For a larger reshape, compare old and new outputs or replay a recorded baseline when the pin alone cannot establish equivalence.
 6. Keep it only when the code got easier to read (**principle-minimize-reader-load**). If the diff does not lower reader load somewhere, revert it and stop.
 7. Shape the commits with the **sequence-verifiable-units** principle skill: a subtraction, then the reshape, then any follow-on cleanup, each slice green before the next.
 8. When the trail has a `docs` line, write it with the **spec** skill.

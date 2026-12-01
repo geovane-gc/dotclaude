@@ -1,6 +1,6 @@
 ---
 name: create-verification-skill
-description: "Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use for /create-verification-skill, \"make a control skill for this repo\", or when a project has no scripted way to prove UI/CLI/service behavior."
+description: "Generate a project-local verification skill that drives your app the way a user does in any language, framework, or platform. Use when the user asks for /create-verification-skill or asks to create a control skill."
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names this skill inherits from pstack to Claude Code.
 
-Every serious project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature the way a user would, and capture evidence. This skill generates that as a project-local skill (`.cursor/skills/verify-<app>/`) tailored to the repo. You write the generator's output for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.
+This skill generates a project-local verifier (`.cursor/skills/verify-<app>/`) for an agent to launch the app, drive it as a caller and capture evidence. Get explicit authorization for the Markdown files to create or edit and keep any discovery findings in conversation until then. A gap found during ordinary verification can be reported without generating a harness.
 
 ## 1. Interview the repo, not the user
 
@@ -20,13 +20,13 @@ Answer these from the codebase and only ask the user what you cannot observe:
 - **Observe:** what evidence can be captured? Screenshots, terminal transcripts, response bodies, logs, exit codes, DB state.
 - **Isolate:** can two instances run side by side (ports, data dirs, profiles)? If not, say so in the generated skill: refusing to double-drive a shared instance beats corrupting the user's session.
 
-If the checkout doesn't build or start as-is, fix that first (or report it precisely) before generating; a skill written against a broken base teaches wrong steps. When an irrelevant missing asset blocks startup (a static dir the API never serves, a sample config), the generated skill may create it, clearly marked as verification scaffolding, and remove it in cleanup.
+If the checkout fails to build or start, recover within the authorized local setup or report the blocker. A verifier needs a working starting point. When a missing sample config or similar asset blocks isolated startup, the generated skill may create an authorized local fixture and remove it in cleanup.
 
 ### Choose the verification depth
 
 - Use an existing example-based check for a known journey, boundary case, or regression. For a cheap failing-before check, follow [TDD](../tdd/SKILL.md).
 - Add generative testing when action order or varied inputs can expose consequential bugs that named examples rarely reach. Choose [Bombadil](references/bombadil.md) for a supported browser or terminal UI when the user or project opts in, the invariant is observable, and an isolated run fits the time and setup budget. Skip Bombadil if any of these conditions is missing. For other surfaces, use a suitable generator from the project's test stack if the same trade-off holds.
-- Use [formal verification](../create-formal-verification-skill/SKILL.md) when the claim needs to hold for every case in a stated model or input scope. Use [statechart](../statechart/SKILL.md) to explain model paths or proof structure, and replay model failures on the real system.
+- Reuse the project's formal verification for claims that must hold across every case in a stated model or input scope. The [formal verification skill](../create-formal-verification-skill/SKILL.md#let-the-question-choose-the-tool) explains tool selection. Use [statechart](../statechart/SKILL.md) where supported to explain model paths or proof structure, and replay model failures on the real system. Follow only the depth guidance when choosing checks for normal work.
 
 Record why you chose or skipped the additional check. A generative run reports what happened on the sampled executions within its budget. A formal result states the checked scope, bounds, and assumptions.
 
