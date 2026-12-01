@@ -22,6 +22,14 @@ Answer these from the codebase and only ask the user what you cannot observe:
 
 If the checkout doesn't build or start as-is, fix that first (or report it precisely) before generating; a skill written against a broken base teaches wrong steps. When an irrelevant missing asset blocks startup (a static dir the API never serves, a sample config), the generated skill may create it, clearly marked as verification scaffolding, and remove it in cleanup.
 
+### Choose the verification depth
+
+- Use an existing example-based check for a known journey, boundary case, or regression. For a cheap failing-before check, follow [TDD](../tdd/SKILL.md).
+- Add generative testing when action order or varied inputs can expose consequential bugs that named examples rarely reach. Choose [Bombadil](references/bombadil.md) for a supported browser or terminal UI when the user or project opts in, the invariant is observable, and an isolated run fits the time and setup budget. Skip Bombadil if any of these conditions is missing. For other surfaces, use a suitable generator from the project's test stack if the same trade-off holds.
+- Use [formal verification](../create-formal-verification-skill/SKILL.md) when the claim needs to hold for every case in a stated model or input scope. Use [statechart](../statechart/SKILL.md) to explain model paths or proof structure, and replay model failures on the real system.
+
+Record why you chose or skipped the additional check. A generative run reports what happened on the sampled executions within its budget. A formal result states the checked scope, bounds, and assumptions.
+
 ## 2. Generate the skill
 
 Write `.cursor/skills/verify-<app>/SKILL.md` with YAML frontmatter (`name: verify-<app>` and a `description` that names the app, the surface, and when to reach for it — without frontmatter the skill never registers) and these sections, each grounded in what the interview actually found (no placeholders left):
