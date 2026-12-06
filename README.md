@@ -100,7 +100,7 @@ always come back to you.
 | `/geovane:what` | The last answer again in plain words. |
 | `/geovane:architect`, `/geovane:arena`, `/geovane:swarm`, `/geovane:interrogate`, `/geovane:blast-radius` | Shape before code, parallel attempts, parallel slices, adversarial review, what a small diff could break. |
 | `/geovane:commit` | Commits, pushes and opens the PR. Picks the branch, one PR per thing. |
-| `/geovane:tdd`, `/geovane:no-comments`, `/geovane:unslop`, `/geovane:technical-writing`, `/geovane:typescript-best-practices` | Test first, strip comments, clean prose, write docs, TypeScript rules. |
+| `/geovane:tdd`, `/geovane:no-comments`, `/geovane:unslop`, `/geovane:technical-writing`, `/geovane:writing-for-agents`, `/geovane:typescript-best-practices` | Test first, strip comments, clean prose, write docs, write docs for agents, TypeScript rules. |
 | `/geovane:benchmark-checklist`, `/geovane:show-me-your-work`, `/geovane:figure-it-out` | Vet a number, keep a decision log, design a playbook for a task none fits. |
 | `/geovane:create-verification-skill`, `/geovane:maintain-verification-skill`, `/geovane:create-formal-verification-skill`, `/geovane:maintain-formal-verification-skill`, `/geovane:statechart` | Give agents a way to drive the app, or formally check a property, and keep it in sync. |
 | `/geovane:reflect`, `/geovane:correct`, `/geovane:automate-me` | Review a run, stop repeated mistakes, draft a personal mode skill. |

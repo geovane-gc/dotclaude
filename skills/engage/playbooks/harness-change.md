@@ -15,7 +15,7 @@ playbook runs on it.
    file and every harness file that names it. Read those too.
 2. A fix the evidence settles (a broken link, a fact the code disproves, a contradiction with a rule
    the user set) goes to step 3. Any other change:
-   - Write it to a copy in the scratchpad.
+   - Write it to a copy in the scratchpad, per the [**writing-for-agents**](../../writing-for-agents/SKILL.md) skill.
    - Run the `geovane:cleaner` agent once on the copy.
    - Show the user what changes as scenarios on a real case (what happens today, what happens
      after, each row tested or inferred), who reads it and at which step, and why a script, a hook
