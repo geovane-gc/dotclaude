@@ -11,6 +11,10 @@ Ported, and in places changed for Claude Code and this harness:
 - `agents/comment-sicko.md`; `agents/delegate.md` plays pstack's `poteto-agent`.
 - `docs/guide/` and `docs/harness/claude-code.md`.
 
+`skills/writing-for-agents/` is vendored unchanged from **mattpocock/skills** by Matt Pocock
+(<https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents>, commit `3e16bfa`), used under
+the MIT License. The full license text is in [`LICENSES/mattpocock-skills-MIT.txt`](LICENSES/mattpocock-skills-MIT.txt).
+
 The skills `architect`, `how`, `recall`, `reflect`, `catchup` and `what` started from earlier pstack versions of
 `architect`, `how`, `recall`, `reflect`, `ketchup` and `bro`.
 

@@ -48,6 +48,9 @@ The remaining triggers live only here:
   **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**. A skill, an
   agent or a doc of the harness → the `geovane:cleaner` agent.
+- A doc an agent reads (`AGENTS.md`, `CLAUDE.md`, a skill, an agent file, a doc one of them points at) → write and
+  prune it per the **writing-for-agents** skill. It decides structure and what to keep (a reason no file shows stays);
+  **technical-writing** sets only the sentences.
 - Commit, push, PR → the **commit** skill. Before commit → the `code-simplifier` agent, per the adapter. Before review
   → **no-comments**.
 - A service, UI or CLI claim that needs end-to-end proof → drive the real surface with the project's verification

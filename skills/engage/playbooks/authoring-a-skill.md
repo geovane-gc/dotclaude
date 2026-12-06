@@ -2,7 +2,7 @@
 
 **You own the skill's voice.**
 
-1. A skill of this plugin or of `~/.claude` goes through the **Harness change** playbook instead. Otherwise draft it in the project's `.claude/skills/<name>/SKILL.md` and run the `geovane:cleaner` agent once on the draft.
+1. A skill of this plugin or of `~/.claude` goes through the **Harness change** playbook instead. Otherwise draft it in the project's `.claude/skills/<name>/SKILL.md`, written per the [**writing-for-agents**](../../writing-for-agents/SKILL.md) skill, and run the `geovane:cleaner` agent once on the draft.
 2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
 3. Test cases if structural. Skip if subjective.
 4. Run **Opening a PR**.
