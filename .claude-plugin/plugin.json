@@ -1,6 +1,6 @@
 {
   "name": "geovane",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Geovane's Claude Code harness, built on pstack by Lauren Tan: /geovane:engage picks one of 26 playbooks and carries a request to a verified pull request, with 32 principles, the engineer, judge, cleaner and delegate agents, safety hooks, run notes in <workspace>/.runs/, everyday tools (how, why, recall, catchup, commit, architect, reflect) and Hermes, a Slack agent (agent/ and agent-evolve).",
   "author": {
     "name": "Geovane Cazal"

@@ -8,6 +8,8 @@
 - every shell script passes `bash -n`, every Python file compiles
 - every os.path.join(ROOT, '<literal>', ...) path in hooks/scripts exists
 - every principle-* skill is indexed in skills/engage/SKILL.md, and in skills/engage/references/principles.md by its description
+- a change to any file but the top-level README.md, NOTICE.md, LICENSES/ and .gitignore raises the version in
+  .claude-plugin/plugin.json above the one at the merge base with main: claude plugin update installs only a new version
 Prints one FAIL line per problem and exits 1 when there is any.
 """
 import json
@@ -113,6 +115,36 @@ for name in principles:
         r"\*\*" + r"[^*]*".join(re.escape(w) for w in short.split("-")) + r"[^*]*\*\*", engage, re.I
     ):
         problems.append(f"skills/engage/SKILL.md: Principles section does not name {name}")
+
+UNVERSIONED = ("README.md", "NOTICE.md", "LICENSES/", ".gitignore")
+MANIFEST = ".claude-plugin/plugin.json"
+
+
+def git(*args):
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def semver(text):
+    return tuple(int(n) for n in re.match(r"(\d+)\.(\d+)\.(\d+)", json.loads(text)["version"]).groups())
+
+
+base = git("merge-base", "HEAD", "origin/main") or git("merge-base", "HEAD", "main")
+base_manifest = base and git("show", f"{base}:{MANIFEST}")
+if base_manifest:
+    changed = set((git("diff", "--name-only", base) or "").splitlines())
+    changed |= set((git("ls-files", "--others", "--exclude-standard") or "").splitlines())
+    shipped = sorted(f for f in changed if f and f != MANIFEST and not f.startswith(UNVERSIONED))
+    try:
+        old, new = semver(base_manifest), semver(open(os.path.join(ROOT, MANIFEST), encoding="utf-8").read())
+    except (ValueError, KeyError, AttributeError):
+        old = new = None
+    if shipped and old and new <= old:
+        more = f" and {len(shipped) - 1} more" if len(shipped) > 1 else ""
+        problems.append(
+            f"{MANIFEST}: version {'.'.join(map(str, new))} is not above {'.'.join(map(str, old))} at {base[:7]},"
+            f" but {shipped[0]}{more} changed; claude plugin update installs only a new version"
+        )
 
 for p in problems:
     print(f"FAIL {p}")
